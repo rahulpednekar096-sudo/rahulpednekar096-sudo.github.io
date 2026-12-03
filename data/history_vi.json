@@ -4,7 +4,7 @@
     {
       "id": "buddha_birth",
       "title": "Đức Phật đản sinh",
-      "year_be": -623,
+      "year_be": -20,
       "year_ce": -563,
       "description": "Tất-đạt-đa Cồ-đàm sinh ra ở Lumbini (Nepal ngày nay) là hoàng tử của gia tộc Shakya.",
       "category": "life_of_buddha",
@@ -13,7 +13,7 @@
     {
       "id": "buddha_childhood_name",
       "title": "Tuổi thơ của Tất Đạt Đa",
-      "year_be": -613,
+      "year_be": -10,
       "year_ce": -553,
       "description": "Hoàng tử trẻ tên là Tất-đạt-đa, nghĩa là người đã hoàn thành mục tiêu của mình và được nuôi dưỡng trong nhung lụa ở Kapilavatthu.",
       "category": "life_of_buddha",
@@ -22,7 +22,7 @@
     {
       "id": "great_renunciation",
       "title": "Đại Từ Bỏ",
-      "year_be": -594,
+      "year_be": 9,
       "year_ce": -534,
       "description": "Ở tuổi 29, Thái tử Tất Đạt Đa rời bỏ cung điện, gia đình và cuộc sống hoàng gia để tìm kiếm sự giải thoát khỏi đau khổ.",
       "category": "life_of_buddha",
@@ -31,7 +31,7 @@
     {
       "id": "buddha_marriage_yasodhara",
       "title": "Kết hôn với Công chúa Da-duy-da-na",
-      "year_be": -593,
+      "year_be": 10,
       "year_ce": -533,
       "description": "Năm 16 tuổi, Tất-đạt-đa kết hôn với Da-duy-da-na, con gái của vua Suppabuddha và sống cuộc đời của một hoàng tử.",
       "category": "life_of_buddha",
@@ -40,7 +40,7 @@
     {
       "id": "study_with_alara_kalama",
       "title": "Học với Alara Kalama",
-      "year_be": -593,
+      "year_be": 10,
       "year_ce": -533,
       "description": "Tất-đạt-đa học thiền dưới sự hướng dẫn của nhà khổ hạnh Alara Kalama và làm chủ được cõi hư vô.",
       "category": "life_of_buddha",
@@ -49,7 +49,7 @@
     {
       "id": "birth_of_rahula",
       "title": "La-hầu-la chào đời",
-      "year_be": -592,
+      "year_be": 11,
       "year_ce": -532,
       "description": "Tất Đạt Đa và Da-duy-da-na có một con trai tên là La-hầu-la, sinh ra không lâu trước cuộc Đại Xuất Gia.",
       "category": "life_of_buddha",
@@ -58,7 +58,7 @@
     {
       "id": "study_with_udaka_ramaputta",
       "title": "Học với Uddaka Ramaputta",
-      "year_be": -592,
+      "year_be": 11,
       "year_ce": -532,
       "description": "Tất-đạt-đa sau đó học với Uddaka Ramaputta, đạt đến cõi phi tưởng cũng như phi tưởng tượng.",
       "category": "life_of_buddha",
@@ -67,7 +67,7 @@
     {
       "id": "four_great_sights",
       "title": "Tứ đại thắng cảnh",
-      "year_be": -591,
+      "year_be": 12,
       "year_ce": -531,
       "description": "Tất Đạt gặp một ông già, một người bệnh, một xác chết và một tu sĩ khổ hạnh, đánh thức ông về thực tại của đau khổ.",
       "category": "life_of_buddha",
@@ -76,7 +76,7 @@
     {
       "id": "six_years_austerities",
       "title": "Sáu năm khổ hạnh",
-      "year_be": -591,
+      "year_be": 12,
       "year_ce": -531,
       "description": "Tất-đạt-đa thực hành khổ hạnh cực độ với năm người bạn đồng hành gần Uruvela, gần như chết đói trước khi từ bỏ việc đền tội khắc nghiệt.",
       "category": "life_of_buddha",
@@ -85,7 +85,7 @@
     {
       "id": "sujata_offering",
       "title": "Sujata cúng dường cơm sữa",
-      "year_be": -589,
+      "year_be": 14,
       "year_ce": -529,
       "description": "Một người phụ nữ trong làng tên là Sujata đã dâng cơm sữa cho nhà tu khổ hạnh, giúp ông phục hồi sức lực vào đêm trước giác ngộ.",
       "category": "life_of_buddha",
@@ -94,7 +94,7 @@
     {
       "id": "buddha_enlightenment",
       "title": "Sự giác ngộ (Bồ Đề)",
-      "year_be": -588,
+      "year_be": 15,
       "year_ce": -528,
       "description": "Ở tuổi 35, Tất Đạt đã giác ngộ dưới gốc cây Bồ đề tại Bồ Đề Đạo Tràng, trở thành Đức Phật.",
       "category": "life_of_buddha",
@@ -103,7 +103,7 @@
     {
       "id": "mara_confrontation",
       "title": "Sự cám dỗ của Ma-vương",
-      "year_be": -588,
+      "year_be": 15,
       "year_ce": -528,
       "description": "Vào đêm giác ngộ, Đức Phật đã vượt qua những cám dỗ và nỗi sợ hãi được nhân cách hóa thành Ma-vương, chúa tể của ảo ảnh.",
       "category": "life_of_buddha",
@@ -112,7 +112,7 @@
     {
       "id": "first_sermon",
       "title": "Bài pháp đầu tiên (Chuyển Pháp luân)",
-      "year_be": -588,
+      "year_be": 15,
       "year_ce": -528,
       "description": "Đức Phật đã thuyết giảng lần đầu tiên tại Vườn Nai ở Lộc Uyển, khởi động Bánh xe Pháp.",
       "category": "life_of_buddha",
@@ -121,7 +121,7 @@
     {
       "id": "ordination_of_first_monks",
       "title": "Lễ xuất gia của các nhà sư đầu tiên",
-      "year_be": -588,
+      "year_be": 15,
       "year_ce": -528,
       "description": "Đức Phật đã thành lập Tăng đoàn Tỳ kheo khi Ngài xuất gia cho năm đệ tử đầu tiên với công thức đơn giản Hãy đến, Tỳ kheo.",
       "category": "sangha",
@@ -130,7 +130,7 @@
     {
       "id": "buddhism_india_bodhi_tree_tradition",
       "title": "Truyền thống cây bồ đề tại Bồ-đề Già-yết",
-      "year_be": -588,
+      "year_be": 15,
       "year_ce": -528,
       "description": "Cây bồ đề ở Bồ-đề Già-yết đã được tôn kính kể từ khi Đức Phật thành đạo, với những cây non được mang đến Sri Lanka và xa hơn nữa.",
       "category": "india_buddhism",
@@ -139,7 +139,7 @@
     {
       "id": "buddha_meets_bimbisara",
       "title": "Đức Phật gặp vua Bimbisara",
-      "year_be": -587,
+      "year_be": 16,
       "year_ce": -527,
       "description": "Vua Bimbisara của Magadha đã trở thành một cư sĩ nhiệt thành ủng hộ và tặng tu viện Veluvana cho tăng đoàn.",
       "category": "life_of_buddha",
@@ -148,7 +148,7 @@
     {
       "id": "first_rains_retreat",
       "title": "An cư mùa mưa đầu tiên (An cư mùa mưa)",
-      "year_be": -587,
+      "year_be": 16,
       "year_ce": -527,
       "description": "Đức Phật và các đệ tử của Ngài đã quan sát mùa an cư ba tháng đầu tiên hàng năm tại Varanasi, thiết lập truyền thống vassa.",
       "category": "sangha",
@@ -157,7 +157,7 @@
     {
       "id": "jetavana_monastery",
       "title": "Tu viện Jetavana có năng khiếu",
-      "year_be": -586,
+      "year_be": 17,
       "year_ce": -526,
       "description": "Vị cư sĩ giàu có Anathapindika đã mua và tặng khu rừng Jetavana gần Savatthi, một trung tâm giảng dạy lớn.",
       "category": "sangha",
@@ -166,7 +166,7 @@
     {
       "id": "buddha_visits_kapilavastu",
       "title": "Đức Phật đến thăm Kapilavatthu",
-      "year_be": -585,
+      "year_be": 18,
       "year_ce": -525,
       "description": "Đức Phật trở về quê hương và truyền giới cho con trai La-hầu-la, người em cùng cha khác mẹ Nanda và em họ Ananda.",
       "category": "life_of_buddha",
@@ -175,7 +175,7 @@
     {
       "id": "subduing_nalagiri_elephant",
       "title": "Chế phục voi điên Nalagiri",
-      "year_be": -584,
+      "year_be": 19,
       "year_ce": -524,
       "description": "Đức Phật đã làm dịu một con voi đang giận dữ được phái đến tấn công Ngài nhờ sức mạnh của lòng từ và sự điềm tĩnh.",
       "category": "life_of_buddha",
@@ -184,7 +184,7 @@
     {
       "id": "buddhism_india_taxila",
       "title": "Học Phật tại Taxila",
-      "year_be": -560,
+      "year_be": 43,
       "year_ce": -500,
       "description": "Taxila ở Gandhara là một trung tâm học tập cổ xưa, nơi triết học và y học Phật giáo được nghiên cứu cùng với các ngành khoa học khác.",
       "category": "india_buddhism",
@@ -193,7 +193,7 @@
     {
       "id": "buddha_teaches_devadatta_schism",
       "title": "Nỗ lực ly giáo của Devadatta",
-      "year_be": -550,
+      "year_be": 53,
       "year_ce": -490,
       "description": "Anh họ của Đức Phật là Devadatta đã tìm cách chia rẽ tăng đoàn và đề xuất các quy định chặt chẽ hơn, nhưng cộng đồng vẫn đoàn kết.",
       "category": "sangha",
@@ -202,7 +202,7 @@
     {
       "id": "mahaparinirvana",
       "title": "Đại Bát Niết Bàn",
-      "year_be": -543,
+      "year_be": 60,
       "year_ce": -483,
       "description": "Đức Phật viên tịch tại Câu-thi-na lúc 80 tuổi, nhập niết bàn cuối cùng.",
       "category": "life_of_buddha",
@@ -211,7 +211,7 @@
     {
       "id": "first_council",
       "title": "Hội đồng Phật giáo đầu tiên",
-      "year_be": -543,
+      "year_be": 60,
       "year_ce": -483,
       "description": "Được tổ chức tại Rajagaha dưới thời vua Ajatasattu, do Mahakassapa chủ trì. Luật tạng và kinh được tụng.",
       "category": "council",
@@ -220,7 +220,7 @@
     {
       "id": "buddhism_india_buddha_relics",
       "title": "Xá lợi Phật được lưu giữ trên khắp Ấn Độ",
-      "year_be": -543,
+      "year_be": 60,
       "year_ce": -483,
       "description": "Sau khi Đức Phật nhập Niết Bàn, xá lợi của Ngài được phân phát khắp tám vương quốc và được cất giữ trong các bảo tháp trên khắp Ấn Độ.",
       "category": "india_buddhism",
@@ -229,7 +229,7 @@
     {
       "id": "ordination_of_nuns",
       "title": "Thành lập Tăng đoàn Tỳ kheo ni",
-      "year_be": -541,
+      "year_be": 62,
       "year_ce": -481,
       "description": "Mahapajapati Gotami và những phụ nữ khác đã thọ giới, thành lập dòng tu nữ Phật giáo dưới sự chỉ đạo của Tám Garudhammas.",
       "category": "sangha",
@@ -1183,7 +1183,7 @@
     {
       "id": "pali_canon_chiang_mai",
       "title": "Hội đồng Phật giáo lần thứ năm (Myanmar)",
-      "year_be": 1414,
+      "year_be": 2414,
       "year_ce": 1871,
       "description": "Các nhà sư Nguyên thủy ở Mandalay đã đọc và khắc Kinh điển Pali trên các phiến đá cẩm thạch trong Hội đồng Phật giáo lần thứ năm ở Myanmar.",
       "category": "council",
@@ -1192,7 +1192,7 @@
     {
       "id": "buddhism_west_19th",
       "title": "Phật giáo đến thế giới phương Tây",
-      "year_be": 1422,
+      "year_be": 2422,
       "year_ce": 1879,
       "description": "Cuốn Ánh sáng Châu Á của Edwin Arnold và những bản dịch đầu tiên đã giới thiệu những tư tưởng Phật giáo đến Châu Âu và Châu Mỹ.",
       "category": "modern_buddhism",
@@ -1201,7 +1201,7 @@
     {
       "id": "buddhism_new_zealand",
       "title": "Phật giáo ở New Zealand",
-      "year_be": 1423,
+      "year_be": 2423,
       "year_ce": 1880,
       "description": "Những người khai thác vàng Trung Quốc và những người nhập cư châu Á sau này đã mang truyền thống Phật giáo đến New Zealand.",
       "category": "spread_of_buddhism",
@@ -1210,7 +1210,7 @@
     {
       "id": "buddhism_india_bodh_gaya_restoration",
       "title": "Phục hồi chùa Bồ-đề Già-yết",
-      "year_be": 1423,
+      "year_be": 2423,
       "year_ce": 1880,
       "description": "Anagarika Pháppala đã vận động để khôi phục quyền kiểm soát của Phật giáo đối với Đại Tháp Bồ Đề ở Bồ Đề Đạo Tràng, địa điểm giác ngộ.",
       "category": "india_buddhism",
@@ -1219,7 +1219,7 @@
     {
       "id": "pali_text_society",
       "title": "Hiệp hội Kinh văn Pali được thành lập",
-      "year_be": 1424,
+      "year_be": 2424,
       "year_ce": 1881,
       "description": "T. W. Rhys Davids thành lập Hiệp hội Văn bản Pali ở London, xuất bản các ấn bản quan trọng của Tam Tạng cho học bổng toàn cầu.",
       "category": "revival",
@@ -1228,7 +1228,7 @@
     {
       "id": "buddhism_hawaii",
       "title": "Phật giáo ở Hawaii",
-      "year_be": 1432,
+      "year_be": 2432,
       "year_ce": 1889,
       "description": "Những người nhập cư Nhật Bản đã thành lập Jodo Shinshu và các ngôi chùa Phật giáo khác trên khắp quần đảo Hawaii.",
       "category": "spread_of_buddhism",
@@ -1237,7 +1237,7 @@
     {
       "id": "maha_bodhi_society",
       "title": "Hội Đại Bồ Đề được thành lập",
-      "year_be": 1434,
+      "year_be": 2434,
       "year_ce": 1891,
       "description": "Anagarika Pháppala đã thành lập Hội Maha Bồ-đề để khôi phục Bồ Đề Đạo Tràng và hồi sinh Phật giáo ở Ấn Độ và trên toàn thế giới.",
       "category": "india_buddhism",
@@ -1246,7 +1246,7 @@
     {
       "id": "buddhism_south_africa",
       "title": "Phật giáo ở Nam Phi",
-      "year_be": 1443,
+      "year_be": 2443,
       "year_ce": 1900,
       "description": "Các cộng đồng Phật giáo được hình thành ở Nam Phi thông qua sự nhập cư của người châu Á và sau đó thông qua các truyền thống cải đạo của phương Tây.",
       "category": "spread_of_buddhism",
@@ -1255,7 +1255,7 @@
     {
       "id": "buddhism_singapore",
       "title": "Phật giáo ở Singapore",
-      "year_be": 1443,
+      "year_be": 2443,
       "year_ce": 1900,
       "description": "Cộng đồng Phật giáo Trung Quốc, Thái Lan và Sri Lanka đã xây dựng chùa chiền và trường học, biến Singapore thành một trung tâm Phật giáo đa dạng.",
       "category": "spread_of_buddhism",
@@ -1264,7 +1264,7 @@
     {
       "id": "buddhism_malaysia",
       "title": "Phật giáo ở Malaysia",
-      "year_be": 1443,
+      "year_be": 2443,
       "year_ce": 1900,
       "description": "Truyền thống Phật giáo Trung Quốc và Thái Lan phát triển mạnh mẽ ở Malaysia cùng với cộng đồng Nguyên thủy của người Xiêm Malaysia.",
       "category": "spread_of_buddhism",
@@ -1273,7 +1273,7 @@
     {
       "id": "buddhism_canada",
       "title": "Phật giáo ở Canada",
-      "year_be": 1443,
+      "year_be": 2443,
       "year_ce": 1900,
       "description": "Các cộng đồng Phật giáo Trung Quốc, Nhật Bản và sau đó là Việt Nam và Tây Tạng đã thành lập các ngôi chùa trên khắp Canada.",
       "category": "spread_of_buddhism",
@@ -1282,7 +1282,7 @@
     {
       "id": "buddhism_germany",
       "title": "Phật giáo ở Đức",
-      "year_be": 1443,
+      "year_be": 2443,
       "year_ce": 1900,
       "description": "Các học giả và hành giả người Đức đã thành lập các hội Phật giáo, dịch kinh và thành lập các nhóm thiền định.",
       "category": "modern_buddhism",
@@ -1291,7 +1291,7 @@
     {
       "id": "buddhism_india_sarnath_restoration",
       "title": "Phục hồi Lộc Uyển",
-      "year_be": 1448,
+      "year_be": 2448,
       "year_ce": 1905,
       "description": "Cơ quan Khảo sát Khảo cổ Ấn Độ và Hội Đại Bồ Đề đã khôi phục lại Lộc Uyển, nơi Đức Phật thuyết pháp lần đầu tiên.",
       "category": "india_buddhism",
@@ -1300,7 +1300,7 @@
     {
       "id": "buddhist_revival_movement",
       "title": "Sự hồi sinh Phật giáo hiện đại",
-      "year_be": 1454,
+      "year_be": 2454,
       "year_ce": 1911,
       "description": "Các phong trào cải cách và phục hưng khắp châu Á nhấn mạnh đến thiền định, đạo đức xã hội và nghiên cứu đổi mới kinh điển nguyên thủy.",
       "category": "revival",
@@ -1309,7 +1309,7 @@
     {
       "id": "buddhism_india_sanchi_restoration",
       "title": "Phục hồi bảo tháp Sanchi",
-      "year_be": 1455,
+      "year_be": 2455,
       "year_ce": 1912,
       "description": "Ngài John Marshall đã lãnh đạo việc khôi phục Đại Bảo Tháp tại Sanchi, một trong những di tích Phật giáo lâu đời nhất và đẹp nhất của Ấn Độ.",
       "category": "india_buddhism",
@@ -1318,7 +1318,7 @@
     {
       "id": "buddhism_india_nalanda_excavation",
       "title": "Khai quật khảo cổ Na-lan-đà",
-      "year_be": 1458,
+      "year_be": 2458,
       "year_ce": 1915,
       "description": "Việc khai quật có hệ thống Na-lan-đà đã tiết lộ cách bố trí của trường đại học cổ xưa, truyền cảm hứng cho những nỗ lực phục hưng hiện đại.",
       "category": "india_buddhism",
@@ -1327,7 +1327,7 @@
     {
       "id": "buddhism_uk",
       "title": "Phật giáo ở Vương quốc Anh",
-      "year_be": 1467,
+      "year_be": 2467,
       "year_ce": 1924,
       "description": "Hiệp hội Phật giáo Luân Đôn và các phái đoàn Nguyên thủy đã giới thiệu việc thực hành Phật giáo có tổ chức đến Anh.",
       "category": "modern_buddhism",
@@ -1336,7 +1336,7 @@
     {
       "id": "buddhism_france",
       "title": "Phật giáo ở Pháp",
-      "year_be": 1472,
+      "year_be": 2472,
       "year_ce": 1929,
       "description": "Sự tiếp xúc của thực dân Pháp với Việt Nam và Campuchia, và sau đó là những người tị nạn Tây Tạng, đã mang thực hành Phật giáo đến Pháp.",
       "category": "modern_buddhism",
@@ -1345,7 +1345,7 @@
     {
       "id": "first_zen_center_usa",
       "title": "Trung tâm Thiền đầu tiên ở Mỹ",
-      "year_be": 1473,
+      "year_be": 2473,
       "year_ce": 1930,
       "description": "Các nhóm thực hành Thiền tông được thành lập tại Hoa Kỳ, khởi đầu cho việc truyền bá các truyền thống thiền định ở phương Tây.",
       "category": "modern_buddhism",
@@ -1354,7 +1354,7 @@
     {
       "id": "buddhism_philippines",
       "title": "Phật giáo ở Philippines",
-      "year_be": 1473,
+      "year_be": 2473,
       "year_ce": 1930,
       "description": "Các cộng đồng Phật giáo Trung Quốc và sau này là Tây Tạng và Thiền tông đã thành lập các trung tâm thực hành trên khắp Philippines.",
       "category": "spread_of_buddhism",
@@ -1363,7 +1363,7 @@
     {
       "id": "ambedkar_discovers_buddhism",
       "title": "Tiến sĩ Ambedkar khám phá Phật giáo",
-      "year_be": 1493,
+      "year_be": 2493,
       "year_ce": 1950,
       "description": "Tiến sĩ B. R. Ambedkar, người thiết kế Hiến pháp Ấn Độ, đã hướng tới Phật giáo như một con đường dẫn đến tự do, bình đẳng và tình huynh đệ vượt lên trên sự áp bức giai cấp.",
       "category": "india_buddhism",
@@ -1372,7 +1372,7 @@
     {
       "id": "international_buddhist_flag",
       "title": "Cờ Phật giáo quốc tế được thông qua",
-      "year_be": 1493,
+      "year_be": 2493,
       "year_ce": 1950,
       "description": "Hiệp hội Phật tử Thế giới đã thông qua lá cờ Phật giáo sáu màu như một biểu tượng của sự thống nhất giữa các truyền thống trên toàn thế giới.",
       "category": "modern_buddhism",
@@ -1381,7 +1381,7 @@
     {
       "id": "buddhism_brazil",
       "title": "Phật giáo ở Brazil và Mỹ Latinh",
-      "year_be": 1493,
+      "year_be": 2493,
       "year_ce": 1950,
       "description": "Các truyền thống Phật giáo Nhật Bản, Trung Quốc và Tây Tạng đã bén rễ khắp Brazil và châu Mỹ Latinh vào thế kỷ XX.",
       "category": "spread_of_buddhism",
@@ -1390,7 +1390,7 @@
     {
       "id": "buddhism_taiwan",
       "title": "Phật giáo hưng thịnh ở Đài Loan",
-      "year_be": 1493,
+      "year_be": 2493,
       "year_ce": 1950,
       "description": "Các phong trào Phật giáo nhân văn ở Đài Loan thúc đẩy giáo dục, từ thiện và thiền định, biến Đài Loan trở thành trung tâm lớn của Phật giáo Trung Quốc.",
       "category": "east_asia",
@@ -1399,7 +1399,7 @@
     {
       "id": "buddhism_scandinavia",
       "title": "Phật giáo ở Scandinavia",
-      "year_be": 1493,
+      "year_be": 2493,
       "year_ce": 1950,
       "description": "Những người tị nạn Tây Tạng và các học viên phương Tây đã thành lập các trung tâm Phật giáo trên khắp Đan Mạch, Na Uy và Thụy Điển.",
       "category": "modern_buddhism",
@@ -1408,7 +1408,7 @@
     {
       "id": "buddhism_india_constitution",
       "title": "Giá trị Phật giáo trong Hiến pháp Ấn Độ",
-      "year_be": 1493,
+      "year_be": 2493,
       "year_ce": 1950,
       "description": "Tiến sĩ B. R. Ambedkar đã đưa các nguyên tắc tự do, bình đẳng và tình huynh đệ - rút ra từ tầm nhìn Phật giáo của ông - vào Hiến pháp Ấn Độ.",
       "category": "india_buddhism",
@@ -1417,7 +1417,7 @@
     {
       "id": "india_buddha_purnima_holiday",
       "title": "Lễ Phật Purnima là ngày lễ quốc gia ở Ấn Độ",
-      "year_be": 1495,
+      "year_be": 2495,
       "year_ce": 1952,
       "description": "Ấn Độ tuyên bố Lễ Phật đản là ngày lễ quốc gia, tôn vinh sự đản sinh, thành đạo và nhập niết bàn của Đức Phật.",
       "category": "india_buddhism",
@@ -1426,7 +1426,7 @@
     {
       "id": "sixth_buddhist_council",
       "title": "Hội đồng Phật giáo lần thứ sáu",
-      "year_be": 1497,
+      "year_be": 2497,
       "year_ce": 1954,
       "description": "Chư Tăng Nguyên Thủy từ nhiều quốc gia đã tụ hội về Yangon, Myanmar để tụng và chứng thực Kinh điển Pali.",
       "category": "council",
@@ -1435,7 +1435,7 @@
     {
       "id": "ambedkar_buddhist_conversion_movement",
       "title": "Ambedkar tuyên bố chuyển đổi sang Phật giáo",
-      "year_be": 1498,
+      "year_be": 2498,
       "year_ce": 1955,
       "description": "Tiến sĩ B. R. Ambedkar đã công khai ý định chuyển sang Phật giáo, bác bỏ sự bất bình đẳng đẳng cấp và đi theo con đường của Đức Phật.",
       "category": "india_buddhism",
@@ -1444,7 +1444,7 @@
     {
       "id": "beat_generation_buddhism",
       "title": "Thế hệ Beat ôm lấy Phật giáo",
-      "year_be": 1498,
+      "year_be": 2498,
       "year_ce": 1955,
       "description": "Các nhà văn như Jack Kerouac và Allen Ginsberg đã phổ biến tư tưởng Phật giáo trong văn học Mỹ và phản văn hóa.",
       "category": "modern_buddhism",
@@ -1453,7 +1453,7 @@
     {
       "id": "ambedkar_deekshabhoomi",
       "title": "Cuộc chuyển đổi hàng loạt của Ambedkar tại Deekshabhoomi",
-      "year_be": 1499,
+      "year_be": 2499,
       "year_ce": 1956,
       "description": "Tiến sĩ B. R. Ambedkar và hàng trăm ngàn tín đồ đã theo đạo Phật tại Nagpur trên Vijayadashami, khẳng định quyền tự do, bình đẳng và tình huynh đệ.",
       "category": "india_buddhism",
@@ -1462,7 +1462,7 @@
     {
       "id": "neo_buddhist_movement_india",
       "title": "Phong trào Phật giáo mới ở Ấn Độ",
-      "year_be": 1499,
+      "year_be": 2499,
       "year_ce": 1956,
       "description": "Sau sự chuyển đổi của Ambedkar, hàng triệu người Dalit trên khắp Maharashtra và Ấn Độ đã theo đạo Phật, tạo ra một cộng đồng Phật giáo mới sôi động.",
       "category": "india_buddhism",
@@ -1471,7 +1471,7 @@
     {
       "id": "buddhism_india_chaitya_bhoomi",
       "title": "Đài tưởng niệm Chaitya Bhoomi",
-      "year_be": 1499,
+      "year_be": 2499,
       "year_ce": 1956,
       "description": "Chaitya Bhoomi ở Mumbai đã trở thành địa điểm tưởng niệm và hành hương nơi Tiến sĩ B. R. Ambedkar được hỏa táng sau khi ông cải sang đạo Phật.",
       "category": "india_buddhism",
@@ -1480,7 +1480,7 @@
     {
       "id": "ambedkar_buddha_and_his_dhamma",
       "title": "Ambedkar xuất bản Đức Phật và Pháp của Ngài",
-      "year_be": 1500,
+      "year_be": 2500,
       "year_ce": 1957,
       "description": "Tiến sĩ B. R. Ambedkar đã viết Đức Phật và Giáo pháp của Ngài, trình bày cuộc đời và giáo lý của Đức Phật như một triết lý hợp lý, bình đẳng cho Ấn Độ hiện đại.",
       "category": "india_buddhism",
@@ -1489,7 +1489,7 @@
     {
       "id": "buddhism_india_ambedkar_jayanti",
       "title": "Ambedkar Jayanti vai Người quan sát công cộng",
-      "year_be": 1500,
+      "year_be": 2500,
       "year_ce": 1957,
       "description": "Ngày 14 tháng 4, ngày kỷ niệm ngày sinh của Tiến sĩ Ambedkar, được Phật tử Ấn Độ coi là ngày suy ngẫm và tụ họp cộng đồng.",
       "category": "india_buddhism",
@@ -1498,7 +1498,7 @@
     {
       "id": "dalai_lama_exile",
       "title": "Đức Đạt Lai Lạt Ma lưu vong",
-      "year_be": 1502,
+      "year_be": 2502,
       "year_ce": 1959,
       "description": "Đức Đạt Lai Lạt Ma thứ 14 trốn khỏi Tây Tạng và thành lập chính phủ lưu vong ở Ấn Độ, bảo tồn văn hóa và giáo lý Phật giáo Tây Tạng.",
       "category": "tibet",
@@ -1507,7 +1507,7 @@
     {
       "id": "buddhism_india_dalai_lama_dharamsala",
       "title": "Dharamsala là Trung tâm Phật giáo Tây Tạng",
-      "year_be": 1503,
+      "year_be": 2503,
       "year_ce": 1960,
       "description": "Chính phủ Tây Tạng lưu vong đã thành lập trụ sở ở Dharamsala, Ấn Độ, biến nơi đây trở thành trung tâm nghiên cứu Phật giáo Tây Tạng toàn cầu.",
       "category": "india_buddhism",
@@ -1516,7 +1516,7 @@
     {
       "id": "buddhism_india_waghala",
       "title": "Phong trào Phật giáo Waghala Vihara",
-      "year_be": 1503,
+      "year_be": 2503,
       "year_ce": 1960,
       "description": "Các tu viện và trường học Phật giáo mới được xây dựng trên khắp Maharashtra và Ấn Độ, nuôi dưỡng đời sống cộng đồng Phật giáo Ambedkarite.",
       "category": "india_buddhism",
@@ -1525,7 +1525,7 @@
     {
       "id": "buddhism_india_tibetan_settlements",
       "title": "Khu định cư Phật giáo Tây Tạng ở Ấn Độ",
-      "year_be": 1503,
+      "year_be": 2503,
       "year_ce": 1960,
       "description": "Ấn Độ chào đón những người tị nạn Tây Tạng, thành lập các khu định cư tại Bylakuppe, Mundgod và Dharamsala cùng với các tu viện và trường học.",
       "category": "india_buddhism",
@@ -1534,7 +1534,7 @@
     {
       "id": "buddhism_india_maharashtra_growth",
       "title": "Tăng trưởng dân số Phật giáo ở Maharashtra",
-      "year_be": 1504,
+      "year_be": 2504,
       "year_ce": 1961,
       "description": "Hồ sơ điều tra dân số cho thấy sự gia tăng đáng kể về dân số theo đạo Phật ở Maharashtra sau phong trào cải đạo hàng loạt của Ambedkar.",
       "category": "india_buddhism",
@@ -1543,7 +1543,7 @@
     {
       "id": "thich_nhat_hanh_engaged",
       "title": "Thích Nhất Hạnh và Phật giáo nhập thế",
-      "year_be": 1508,
+      "year_be": 2508,
       "year_ce": 1965,
       "description": "Hòa thượng Thích Nhất Hạnh đã sáng lập ra Phật giáo Nhập thế, liên kết thực hành chánh niệm với hoạt động vì hòa bình và công bằng xã hội.",
       "category": "modern_buddhism",
@@ -1552,7 +1552,7 @@
     {
       "id": "master_hsing_yun_foguang",
       "title": "Phật giáo nhân văn Phật Quang Sơn",
-      "year_be": 1510,
+      "year_be": 2510,
       "year_ce": 1967,
       "description": "Thầy Hsing Yun thành lập Phật Quang Sơn ở Đài Loan, truyền bá Phật giáo Nhân văn, nhấn mạnh vào giáo dục và sự tham gia xã hội trên toàn thế giới.",
       "category": "east_asia",
@@ -1561,7 +1561,7 @@
     {
       "id": "buddhism_indonesia_modern",
       "title": "Sự hồi sinh của Phật giáo ở Indonesia",
-      "year_be": 1513,
+      "year_be": 2513,
       "year_ce": 1970,
       "description": "Sau nhiều thế kỷ suy tàn, cộng đồng Phật giáo ở Indonesia đã trải qua sự hồi sinh thông qua các nhóm nghiên cứu và trùng tu chùa chiền.",
       "category": "spread_of_buddhism",
@@ -1570,7 +1570,7 @@
     {
       "id": "buddhism_india_global_diaspora",
       "title": "Cộng đồng Phật giáo Ấn Độ trên toàn thế giới",
-      "year_be": 1513,
+      "year_be": 2513,
       "year_ce": 1970,
       "description": "Phật tử Ấn Độ, đặc biệt là từ cộng đồng Ambedkarite, đã thành lập các ngôi chùa và trung tâm văn hóa trên khắp thế giới.",
       "category": "india_buddhism",
@@ -1579,7 +1579,7 @@
     {
       "id": "vipassana_global_spread",
       "title": "Thiền Thiền Vipassana lan rộng khắp thế giới",
-      "year_be": 1514,
+      "year_be": 2514,
       "year_ce": 1971,
       "description": "S. N. Goenka bắt đầu giảng dạy thiền Thiền Vipassana trên phạm vi quốc tế, dựa trên truyền thống Sayagyi U Ba Khin của Miến Điện.",
       "category": "revival",
@@ -1588,7 +1588,7 @@
     {
       "id": "buddhism_india_sikkim_state",
       "title": "Sikkim gia nhập Ấn Độ với tư cách là quốc gia Phật giáo",
-      "year_be": 1518,
+      "year_be": 2518,
       "year_ce": 1975,
       "description": "Sikkim trở thành một phần của Ấn Độ trong khi vẫn bảo tồn di sản tu viện và địa điểm hành hương Phật giáo Tây Tạng phong phú.",
       "category": "india_buddhism",
@@ -1597,7 +1597,7 @@
     {
       "id": "buddhism_india_vipassana_dhammagiri",
       "title": "Trung tâm Thiền Vipassana Phápgiri",
-      "year_be": 1519,
+      "year_be": 2519,
       "year_ce": 1976,
       "description": "S. N. Goenka đã thành lập trung tâm Phápgiri Thiền Vipassana tại Igatpuri, Maharashtra, một trong những trung tâm thiền lớn nhất thế giới.",
       "category": "india_buddhism",
@@ -1606,7 +1606,7 @@
     {
       "id": "buddhism_india_triratna",
       "title": "Cộng đồng Phật giáo Triratna ở Ấn Độ",
-      "year_be": 1521,
+      "year_be": 2521,
       "year_ce": 1978,
       "description": "Dòng Phật giáo Triratna mở rộng ở Ấn Độ, cung cấp việc giảng dạy Giáo pháp và phát triển cộng đồng lấy cảm hứng từ tầm nhìn của Ambedkar.",
       "category": "india_buddhism",
@@ -1615,7 +1615,7 @@
     {
       "id": "mindfulness_mbsr",
       "title": "Giảm căng thẳng dựa trên chánh niệm",
-      "year_be": 1522,
+      "year_be": 2522,
       "year_ce": 1979,
       "description": "Tiến sĩ Jon Kabat-Zinn đã phát triển MBSR tại Đại học Massachusetts, đưa chánh niệm Phật giáo vào chăm sóc sức khỏe hiện đại.",
       "category": "modern_buddhism",
@@ -1624,7 +1624,7 @@
     {
       "id": "thai_forest_tradition_global",
       "title": "Truyền thống rừng Thái lan rộng trên toàn cầu",
-      "year_be": 1523,
+      "year_be": 2523,
       "year_ce": 1980,
       "description": "Ajahn Chah và các đệ tử đã thành lập các tu viện trong rừng trên toàn thế giới, dạy thực hành thiền khổ hạnh bắt nguồn từ truyền thống sống trong rừng của Thái Lan.",
       "category": "revival",
@@ -1633,7 +1633,7 @@
     {
       "id": "buddhism_china_cultural_revival",
       "title": "Sự hồi sinh của Phật giáo ở Trung Quốc thời hậu Mao",
-      "year_be": 1523,
+      "year_be": 2523,
       "year_ce": 1980,
       "description": "Các ngôi chùa mở cửa trở lại và việc thực hành Phật giáo được hồi sinh trên khắp Trung Quốc sau thời kỳ đàn áp Cách mạng Văn hóa.",
       "category": "east_asia",
@@ -1642,7 +1642,7 @@
     {
       "id": "plum_village_founded",
       "title": "Tu viện Làng Mai được thành lập",
-      "year_be": 1525,
+      "year_be": 2525,
       "year_ce": 1982,
       "description": "Thích Nhất Hạnh thành lập Làng Mai ở Pháp, trở thành tu viện Phật giáo lớn nhất châu Âu và là trung tâm của Phật giáo Dấn thân.",
       "category": "modern_buddhism",
@@ -1651,7 +1651,7 @@
     {
       "id": "buddhism_science_dialogue",
       "title": "Đối thoại Phật giáo và Khoa học",
-      "year_be": 1530,
+      "year_be": 2530,
       "year_ce": 1987,
       "description": "Viện Tâm thức và Đời sống bắt đầu đối thoại giữa Đức Đạt Lai Lạt Ma và các nhà khoa học phương Tây về ý thức và hạnh phúc.",
       "category": "modern_buddhism",
@@ -1660,7 +1660,7 @@
     {
       "id": "dalai_lama_nobel_peace",
       "title": "Đức Đạt Lai Lạt Ma được trao giải Nobel Hòa bình",
-      "year_be": 1532,
+      "year_be": 2532,
       "year_ce": 1989,
       "description": "Đức Đạt Lai Lạt Ma thứ 14 đã nhận được Giải Nobel Hòa bình vì cuộc đấu tranh bất bạo động để giải phóng Tây Tạng và phát huy lòng từ bi.",
       "category": "modern_buddhism",
@@ -1669,7 +1669,7 @@
     {
       "id": "buddhism_environmental_movement",
       "title": "Phong trào Môi trường Phật giáo",
-      "year_be": 1533,
+      "year_be": 2533,
       "year_ce": 1990,
       "description": "Các nhà lãnh đạo Phật giáo trên toàn thế giới bắt đầu ủng hộ việc bảo vệ sinh thái bắt nguồn từ sự phụ thuộc lẫn nhau và lòng từ bi đối với mọi sinh vật.",
       "category": "modern_buddhism",
@@ -1678,7 +1678,7 @@
     {
       "id": "buddhism_women_ordination",
       "title": "Phong trào Toàn cầu về Truyền giới Tỳ kheo ni",
-      "year_be": 1539,
+      "year_be": 2539,
       "year_ce": 1996,
       "description": "Các cộng đồng Nguyên thủy ở Sri Lanka và xa hơn nữa đã khôi phục lại việc xuất gia đầy đủ cho phụ nữ, tiếp tục di sản của Mahapajapati Gotami.",
       "category": "sangha",
@@ -1687,7 +1687,7 @@
     {
       "id": "un_vesak_day",
       "title": "Liên hợp quốc công nhận Phật Đản",
-      "year_be": 1542,
+      "year_be": 2542,
       "year_ce": 1999,
       "description": "Liên hợp quốc công nhận Phật Đản là ngày quốc tế kỷ niệm, tôn vinh ngày đản sinh, thành đạo và nhập diệt của Đức Phật.",
       "category": "modern_buddhism",
@@ -1696,7 +1696,7 @@
     {
       "id": "buddhism_online_dharma",
       "title": "Giáo lý Phật giáo trực tuyến",
-      "year_be": 1543,
+      "year_be": 2543,
       "year_ce": 2000,
       "description": "Các tu viện, giáo viên và học giả trên toàn thế giới bắt đầu chia sẻ các bài pháp thoại, kinh điển và hướng dẫn thiền định qua internet.",
       "category": "modern_buddhism",
@@ -1705,7 +1705,7 @@
     {
       "id": "bamiyan_buddhas_destroyed",
       "title": "Sự tiêu diệt các tượng Phật Bamiyan",
-      "year_be": 1544,
+      "year_be": 2544,
       "year_ce": 2001,
       "description": "Taliban đã phá hủy những bức tượng Phật khổng lồ ở Bamiyan, Afghanistan, gây chấn động thế giới và làm nổi bật sự mong manh của di sản Phật giáo.",
       "category": "modern_buddhism",
@@ -1714,7 +1714,7 @@
     {
       "id": "buddhism_india_diksha_ceremonies",
       "title": "Lễ nhập môn Phật giáo đại chúng ở Ấn Độ",
-      "year_be": 1544,
+      "year_be": 2544,
       "year_ce": 2001,
       "description": "Các nghi lễ diksha quy mô lớn tiếp tục diễn ra trên khắp Ấn Độ khi hàng triệu người theo đạo Phật lấy cảm hứng từ di sản của Tiến sĩ Ambedkar.",
       "category": "india_buddhism",
@@ -1723,7 +1723,7 @@
     {
       "id": "buddha_birthplace_unesco",
       "title": "Di sản thế giới Lumbini được UNESCO công nhận",
-      "year_be": 1545,
+      "year_be": 2545,
       "year_ce": 2002,
       "description": "Nơi sinh của Đức Phật tại Lumbini đã được UNESCO công nhận là Di sản Thế giới, bảo vệ một địa điểm hành hương quan trọng.",
       "category": "modern_buddhism",
@@ -1732,7 +1732,7 @@
     {
       "id": "buddhism_sri_lanka_civil_war",
       "title": "Những nỗ lực hòa bình của Phật giáo ở Sri Lanka",
-      "year_be": 1545,
+      "year_be": 2545,
       "year_ce": 2002,
       "description": "Các tu sĩ và cư sĩ Phật giáo ở Sri Lanka đã nỗ lực vì hòa bình và hòa giải trong và sau cuộc nội chiến.",
       "category": "modern_buddhism",
@@ -1741,7 +1741,7 @@
     {
       "id": "buddhism_india_bodh_gaya_unesco",
       "title": "Di sản văn hóa UNESCO",
-      "year_be": 1545,
+      "year_be": 2545,
       "year_ce": 2002,
       "description": "Đền Mahabodhi ở Bồ-đề Già-yết được công nhận là Di sản Thế giới của UNESCO, công nhận ý nghĩa tâm linh toàn cầu của nó.",
       "category": "india_buddhism",
@@ -1750,7 +1750,7 @@
     {
       "id": "buddhism_india_bodh_gaya_summit",
       "title": "Hội nghị Phật giáo quốc tế tại Bồ-đề Già-yết",
-      "year_be": 1547,
+      "year_be": 2547,
       "year_ce": 2004,
       "description": "Ấn Độ đã tổ chức các hội nghị Phật giáo quốc tế tại Bồ-đề Già-yết, tái khẳng định vai trò của địa điểm này như một trung tâm hành hương toàn cầu.",
       "category": "india_buddhism",
@@ -1759,7 +1759,7 @@
     {
       "id": "buddhism_myanmar_saffron",
       "title": "Cách mạng nghệ tây ở Myanmar",
-      "year_be": 1550,
+      "year_be": 2550,
       "year_ce": 2007,
       "description": "Các tu sĩ Phật giáo đã dẫn đầu các cuộc biểu tình rầm rộ ở Myanmar kêu gọi dân chủ và nhân quyền, thể hiện Phật giáo Dấn thân trong hành động.",
       "category": "modern_buddhism",
@@ -1768,7 +1768,7 @@
     {
       "id": "buddhism_india_nagaloka",
       "title": "Trung tâm đào tạo Phật giáo Nagaloka",
-      "year_be": 1550,
+      "year_be": 2550,
       "year_ce": 2007,
       "description": "Trung tâm Nagaloka ở Nagpur được thành lập để đào tạo một thế hệ Phật tử Ấn Độ mới về thiền định, nghiên cứu và chuyển hóa xã hội.",
       "category": "india_buddhism",
@@ -1777,7 +1777,7 @@
     {
       "id": "nalanda_university_revived",
       "title": "Đại học Na-lan-đà hồi sinh",
-      "year_be": 1557,
+      "year_be": 2557,
       "year_ce": 2014,
       "description": "Ấn Độ tái lập Đại học Na-lan-đà ở Bihar như một tổ chức quốc tế, tượng trưng cho sự hồi sinh di sản học thuật Phật giáo của Ấn Độ.",
       "category": "india_buddhism",
@@ -1786,7 +1786,7 @@
     {
       "id": "buddhism_india_kushinagar_development",
       "title": "Phát triển mạch Phật giáo Câu-thi-na",
-      "year_be": 1559,
+      "year_be": 2559,
       "year_ce": 2016,
       "description": "Ấn Độ đã phát triển Câu-thi-na, nơi Đức Phật nhập Niết bàn, như một điểm đến hành hương và di sản lớn.",
       "category": "india_buddhism",
@@ -1795,7 +1795,7 @@
     {
       "id": "buddhism_india_modern_pilgrimage",
       "title": "Cuộc hành hương vòng quanh Phật giáo ở Ấn Độ hiện đại",
-      "year_be": 1559,
+      "year_be": 2559,
       "year_ce": 2016,
       "description": "Ấn Độ đã phát động sáng kiến ​​Mạch Phật giáo kết nối Lâm Tỳ Ni, Bồ Đề Đạo Tràng, Lộc Uyển và Câu-thi-na cho những người hành hương quốc tế.",
       "category": "india_buddhism",
@@ -1804,7 +1804,7 @@
     {
       "id": "covid_buddhist_online_practice",
       "title": "Cộng đồng Phật giáo thích ứng trong thời kỳ dịch bệnh Covid-19",
-      "year_be": 1563,
+      "year_be": 2563,
       "year_ce": 2020,
       "description": "Các ngôi chùa và trung tâm thiền định trên toàn thế giới đã chuyển sang giảng dạy trực tuyến và tụ tập tăng đoàn ảo trong thời kỳ đại dịch toàn cầu.",
       "category": "modern_buddhism",
@@ -1813,7 +1813,7 @@
     {
       "id": "global_buddhist_summit",
       "title": "Hội nghị thượng đỉnh Phật giáo toàn cầu",
-      "year_be": 1566,
+      "year_be": 2566,
       "year_ce": 2023,
       "description": "Các nhà lãnh đạo và học giả từ các truyền thống Phật giáo trên toàn thế giới đã gặp nhau tại New Delhi để thảo luận về hòa bình, lòng từ bi và trách nhiệm chung.",
       "category": "modern_buddhism",
