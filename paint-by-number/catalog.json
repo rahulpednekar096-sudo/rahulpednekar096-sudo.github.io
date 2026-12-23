@@ -1,6 +1,24 @@
+
 {
-  "id": "artwork_004",
-  "order": 4,
-  "enabled": true,
-  "title": "Sunset Beach"
+  "version": 1,
+  "artworks": [
+    {
+      "id": "artwork_002",
+      "order": 2,
+      "enabled": true,
+      "title": "Sunny Garden"
+    },
+    {
+      "id": "artwork_003",
+      "order": 3,
+      "enabled": true,
+      "title": "Mountain Lake"
+    },
+    {
+      "id": "artwork_004",
+      "order": 4,
+      "enabled": true,
+      "title": "Sunset Beach"
+    }
+  ]
 }
