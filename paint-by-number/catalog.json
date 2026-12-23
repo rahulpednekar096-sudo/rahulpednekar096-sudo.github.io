@@ -19,6 +19,12 @@
       "order": 4,
       "enabled": true,
       "title": "Sunset Beach"
+    },
+    {
+      "id": "artwork_005",
+      "order": 5,
+      "enabled": true,
+      "title": "Cottage Garden by the Waterfall"
     }
   ]
 }
