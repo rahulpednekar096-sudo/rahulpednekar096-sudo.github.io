@@ -3,131 +3,131 @@
   "colors": [
     {
       "number": 1,
-      "hex": "#09110E"
+      "hex": "#0E150D"
     },
     {
       "number": 2,
-      "hex": "#41130F"
+      "hex": "#0A173A"
     },
     {
       "number": 3,
-      "hex": "#88170F"
+      "hex": "#3F0F0F"
     },
     {
       "number": 4,
-      "hex": "#143546"
+      "hex": "#1B2B83"
     },
     {
       "number": 5,
-      "hex": "#0D3E86"
+      "hex": "#1B4416"
     },
     {
       "number": 6,
-      "hex": "#D6160C"
+      "hex": "#6A1B1C"
     },
     {
       "number": 7,
-      "hex": "#165012"
+      "hex": "#303C40"
     },
     {
       "number": 8,
-      "hex": "#9B2A49"
+      "hex": "#922311"
     },
     {
       "number": 9,
-      "hex": "#E61848"
+      "hex": "#235386"
     },
     {
       "number": 10,
-      "hex": "#525953"
+      "hex": "#C52A13"
     },
     {
       "number": 11,
-      "hex": "#1A76C0"
+      "hex": "#B02E4C"
     },
     {
       "number": 12,
-      "hex": "#EE4E0F"
+      "hex": "#50645E"
     },
     {
       "number": 13,
-      "hex": "#EB4B6A"
+      "hex": "#2C812B"
     },
     {
       "number": 14,
-      "hex": "#1B9922"
+      "hex": "#EA2549"
     },
     {
       "number": 15,
-      "hex": "#269280"
+      "hex": "#2974BF"
     },
     {
       "number": 16,
-      "hex": "#9C7F24"
+      "hex": "#EE4712"
     },
     {
       "number": 17,
-      "hex": "#7F8888"
+      "hex": "#6D8C8F"
     },
     {
       "number": 18,
-      "hex": "#20BCEC"
+      "hex": "#A3872F"
     },
     {
       "number": 19,
-      "hex": "#EF8E9F"
+      "hex": "#E95B7F"
     },
     {
       "number": 20,
-      "hex": "#20CDAC"
+      "hex": "#32BFA0"
     },
     {
       "number": 21,
-      "hex": "#7DCE20"
+      "hex": "#69C726"
     },
     {
       "number": 22,
-      "hex": "#ADB4B8"
+      "hex": "#71AAEB"
     },
     {
       "number": 23,
-      "hex": "#F3B21B"
+      "hex": "#A9B3B1"
     },
     {
       "number": 24,
-      "hex": "#69CCF0"
+      "hex": "#ED979E"
     },
     {
       "number": 25,
-      "hex": "#6EE793"
+      "hex": "#63E898"
     },
     {
       "number": 26,
-      "hex": "#EDCCD4"
+      "hex": "#67D7F1"
     },
     {
       "number": 27,
-      "hex": "#E9E455"
+      "hex": "#EFB82F"
     },
     {
       "number": 28,
-      "hex": "#A9EAF7"
+      "hex": "#E9CFDA"
     },
     {
       "number": 29,
-      "hex": "#F0EC1B"
+      "hex": "#EDEC3C"
     },
     {
       "number": 30,
-      "hex": "#DDF4F9"
+      "hex": "#B2F3F8"
     },
     {
       "number": 31,
-      "hex": "#F4F79D"
+      "hex": "#F1F59D"
     },
     {
       "number": 32,
-      "hex": "#F8FAF6"
+      "hex": "#F1F9F7"
     }
   ]
 }
