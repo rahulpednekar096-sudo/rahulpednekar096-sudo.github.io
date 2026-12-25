@@ -25,6 +25,12 @@
       "order": 5,
       "enabled": true,
       "title": "Cottage Garden by the Waterfall"
+    },
+    {
+      "id": "artwork_006",
+      "order": 6,
+      "enabled": true,
+      "title": "Rainbow Mosaic Cottage Garden"
     }
   ]
 }
