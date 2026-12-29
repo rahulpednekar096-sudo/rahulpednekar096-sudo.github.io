@@ -29,8 +29,8 @@
       <div class="pbn-grid">
         <label>Artwork ID<input id="pbnId" value="artwork_002" maxlength="60"></label>
         <label>Title<input id="pbnTitle" value="Forest Stream &amp; Deer" maxlength="100"></label>
-        <label>Palette colors <output id="pbnColorValue">28</output><input id="pbnColors" type="range" min="8" max="48" value="28"></label>
-        <label>Minimum region area (pixels)<output id="pbnMinValue">35</output><input id="pbnMin" type="range" min="1" max="300" value="35"></label>
+        <label>Palette colours <output id="pbnColorValue">26</output><input id="pbnColors" type="range" min="12" max="40" value="26"></label>
+        <label>Minimum region area (pixels)<output id="pbnMinValue">220</output><input id="pbnMin" type="range" min="60" max="1000" value="220"></label>
         <label>Maximum width (pixels)<select id="pbnWidth"><option value="600">600</option><option value="800" selected>800</option><option value="1000">1000</option><option value="1200">1200</option></select></label>
         <label>WebP quality <output id="pbnQualityValue">92%</output><input id="pbnQuality" type="range" min="75" max="100" value="92"></label>
       </div>
@@ -45,7 +45,7 @@
       <div class="pbn-preview"><canvas id="pbnCanvas"></canvas></div>
       <div class="pbn-stats" id="pbnStats"></div>
       <div class="pbn-palette" id="pbnPalette"></div>
-      <p class="pbn-note">The numbered preview shows the generated region boundaries and a number near each region's interior. Very small regions may not display a readable number at this zoom, but remain paintable.</p>
+      <p class="pbn-note">The numbered preview shows region boundaries and colour numbers. The engine merges undersized regions where possible. Every pixel, including the full background, remains paintable.</p>
       <h2>3. Export files</h2>
       <p>Export creates the exact folder layout expected by the Android ArtworkResourceLoader.</p>
       <div class="pbn-filelist"><code>images/<span id="pbnOutImage">artwork_002.webp</span></code><code>palettes/<span id="pbnOutPalette">artwork_002.json</span></code><code>regions/<span id="pbnOutRegions">artwork_002.regions</span></code><code>catalog.json</code></div>
@@ -54,7 +54,7 @@
     </section>
     <section class="pbn-panel pbn-help">
       <h2>Important technical notes</h2>
-      <ul><li>Processing runs in this browser tab. The selected image is not sent to RDroid Apps.</li><li>The .regions file uses the PBNR v1 big-endian format read by the app's RegionMapReader.kt.</li><li>All pixels are assigned IDs from 1 through regionCount; region ID 0 is never used.</li><li>Review the preview and test the exported files in a development build before publishing artwork.</li><li>For large images or many regions, use a modern desktop browser and keep this tab open during processing.</li></ul>
+      <ul><li>Processing runs in this browser tab. The selected image is not sent to RDroid Apps.</li><li>The .regions file uses the PBNR v1 big-endian format read by the app's RegionMapReader.kt. Colour clustering uses CIE Lab; small connected regions are merged using colour similarity and shared boundaries.</li><li>All pixels are assigned IDs from 1 through regionCount; region ID 0 is never used.</li><li>Review the preview and test the exported files in a development build before publishing artwork.</li><li>For large images or many regions, use a modern desktop browser and keep this tab open during processing.</li></ul>
     </section>
   </main>
   <div id="footer-container"></div>
