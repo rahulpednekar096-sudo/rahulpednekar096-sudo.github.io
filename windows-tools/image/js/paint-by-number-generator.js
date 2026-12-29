@@ -301,16 +301,13 @@
       const col = state.palette[state.regions.colors[id]].rgb;
 
       if (view === 'original') {
-        d[i] = state.source[i];
-        d[i + 1] = state.source[i + 1];
-        d[i + 2] = state.source[i + 2];
+        d[i] = state.source[i]; d[i + 1] = state.source[i + 1]; d[i + 2] = state.source[i + 2];
       } else if (view === 'lineart') {
         const isLine = state.lineMask && state.lineMask[p];
         d[i] = d[i + 1] = d[i + 2] = isLine ? 20 : 255;
       } else if (view === 'color') {
         d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2];
       } else {
-        // number view: white background, black lines
         d[i] = d[i + 1] = d[i + 2] = 255;
       }
       d[i + 3] = 255;
@@ -318,46 +315,124 @@
     ctx.putImageData(img, 0, 0);
 
     if (view === 'number') {
+      // ---- Boundaries: 1 image-pixel thick, #333333 (exact app match) ----
       const boundary = new Uint8Array(n);
       for (let y = 0; y < state.height; y++) {
         for (let x = 0; x < state.width; x++) {
           const p = y * state.width + x;
           const id = state.labels[p];
-          if ((x && state.labels[p - 1] !== id) ||
-            (x < state.width - 1 && state.labels[p + 1] !== id) ||
-            (y && state.labels[p - state.width] !== id) ||
-            (y < state.height - 1 && state.labels[p + state.width] !== id)) {
-            boundary[p] = 1;
-          }
+          const isBorder =
+            (x === 0 || x === state.width - 1 || y === 0 || y === state.height - 1) ||
+            (x + 1 < state.width && state.labels[p + 1] !== id) ||
+            (y + 1 < state.height && state.labels[p + state.width] !== id);
+          if (isBorder) boundary[p] = 1;
         }
       }
       const b = ctx.createImageData(state.width, state.height);
       for (let p = 0; p < n; p++) {
         if (boundary[p]) {
           const i = p * 4;
-          b.data[i] = 30; b.data[i + 1] = 30; b.data[i + 2] = 30; b.data[i + 3] = 255;
+          b.data[i] = 0x33; b.data[i + 1] = 0x33; b.data[i + 2] = 0x33; b.data[i + 3] = 255;
         }
       }
       ctx.putImageData(b, 0, 0);
 
-      const stats = Array.from({ length: state.regionCount + 1 }, () => ({ x: 0, y: 0, n: 0 }));
+      // ---- Compute region bounds + interior-closest-to-centroid (exact app) ----
+      const regions = Array.from({ length: state.regionCount + 1 }, () => ({
+        id: 0, colorNum: 0,
+        minX: 1e9, maxX: -1, minY: 1e9, maxY: -1,
+        sumX: 0, sumY: 0, count: 0,
+        bestX: 0, bestY: 0, bestDist: Infinity
+      }));
+
+      // First pass: bounds + centroid
       for (let p = 0; p < n; p++) {
-        const s = stats[state.labels[p]];
-        s.x += p % state.width;
-        s.y += (p / state.width) | 0;
-        s.n++;
+        const id = state.labels[p];
+        const r = regions[id];
+        const x = p % state.width;
+        const y = (p / state.width) | 0;
+        r.count++;
+        r.sumX += x; r.sumY += y;
+        if (x < r.minX) r.minX = x;
+        if (x > r.maxX) r.maxX = x;
+        if (y < r.minY) r.minY = y;
+        if (y > r.maxY) r.maxY = y;
+      }
+      for (let id = 1; id <= state.regionCount; id++) {
+        regions[id].id = id;
+        regions[id].colorNum = state.regions.colors[id];
       }
 
-      ctx.fillStyle = '#111';
+      // Second pass: find interior pixel (all 4 neighbors same region) closest to centroid
+      for (let p = 0; p < n; p++) {
+        const id = state.labels[p];
+        const r = regions[id];
+        if (r.count === 0) continue;
+        const x = p % state.width;
+        const y = (p / state.width) | 0;
+        // Interior check (app: x>0 && x<width-1 && neighbors == rId)
+        if (x > 0 && x < state.width - 1 && y > 0 && y < state.height - 1) {
+          if (state.labels[p - 1] === id && state.labels[p + 1] === id &&
+            state.labels[p - state.width] === id && state.labels[p + state.width] === id) {
+            const avgX = r.sumX / r.count;
+            const avgY = r.sumY / r.count;
+            const dx = x - avgX, dy = y - avgY;
+            const dist = dx * dx + dy * dy;
+            if (dist < r.bestDist) {
+              r.bestDist = dist;
+              r.bestX = x;
+              r.bestY = y;
+            }
+          }
+        }
+      }
+      // Fallback: centroid if no interior pixel found
+      for (let id = 1; id <= state.regionCount; id++) {
+        const r = regions[id];
+        if (r.bestDist === Infinity && r.count > 0) {
+          r.bestX = r.sumX / r.count;
+          r.bestY = r.sumY / r.count;
+        }
+      }
+
+      // ---- Draw numbers with EXACT app logic ----
+      // App: screenW >= 16dp && screenH >= 16dp && screenTextSize >= 8dp
+      // In image space: regionWidth * zoom >= 16  →  regionWidth >= 16 / zoom
+      // Font: 12dp / zoom (constant 12dp on screen)
+      const zoom = state.zoom;
+      const minRegionScreenPx = 16 / zoom;       // image-space threshold
+      const fontSizeInImage = 12 / zoom;         // image-space font size
+
+      ctx.font = `bold ${fontSizeInImage.toFixed(2)}px Arial, system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
+
+      // White stroke (app: 2.5dp stroke)
+      ctx.lineWidth = (2.5 / zoom);
+      ctx.strokeStyle = '#FFFFFF';
+      ctx.lineJoin = 'round';
+
       for (let id = 1; id <= state.regionCount; id++) {
-        const s = stats[id];
-        if (s.n < 80) continue;
-        const x = s.x / s.n, y = s.y / s.n;
-        const size = clamp(Math.sqrt(s.n) * 0.16, 7, 14);
-        ctx.font = 'bold ' + size + 'px Arial';
-        ctx.fillText(String(state.regions.colors[id]), x, y);
+        const r = regions[id];
+        if (r.count === 0) continue;
+
+        const regionW = r.maxX - r.minX + 1;
+        const regionH = r.maxY - r.minY + 1;
+
+        // EXACT app visibility check
+        if (regionW < minRegionScreenPx || regionH < minRegionScreenPx) continue;
+
+        // Screen text size check (12dp >= 8dp always true, but keep for exactness)
+        const screenTextSize = fontSizeInImage * zoom;
+        if (screenTextSize < 8) continue;
+
+        const drawX = r.bestX;
+        const drawY = r.bestY;
+
+        // Stroke first (white outline), then fill (dark text) — exact app order
+        ctx.strokeText(String(r.colorNum), drawX, drawY);
+        ctx.fillStyle = '#222222';
+        ctx.fillText(String(r.colorNum), drawX, drawY);
       }
     }
 
@@ -374,7 +449,6 @@
     vp.classList.toggle('zoomed', isZoomed);
 
     if (isZoomed) {
-      // When zoomed: set explicit size so scroll works, no clipping
       const baseW = c.width;
       const baseH = c.height;
       c.style.width = (baseW * state.zoom) + 'px';
@@ -382,7 +456,6 @@
       c.style.maxWidth = 'none';
       c.style.maxHeight = 'none';
     } else {
-      // Fit mode: CSS handles it (max-width/max-height)
       c.style.width = '';
       c.style.height = '';
       c.style.maxWidth = '';
@@ -392,16 +465,20 @@
     if ($('zoomLevel')) $('zoomLevel').textContent = Math.round(state.zoom * 100) + '%';
   }
 
+  // ---------- ZOOM (app: 1.3x steps) ----------
   if ($('btnZoomIn')) $('btnZoomIn').addEventListener('click', () => {
-    state.zoom = clamp(state.zoom * 1.25, 0.25, 4);
+    state.zoom = clamp(state.zoom * 1.3, 0.5, 12);
+    if (state.view === 'number' && state.labels) draw('number');
     applyZoom();
   });
   if ($('btnZoomOut')) $('btnZoomOut').addEventListener('click', () => {
-    state.zoom = clamp(state.zoom / 1.25, 0.25, 4);
+    state.zoom = clamp(state.zoom / 1.3, 0.5, 12);
+    if (state.view === 'number' && state.labels) draw('number');
     applyZoom();
   });
   if ($('btnZoomReset')) $('btnZoomReset').addEventListener('click', () => {
     state.zoom = 1;
+    if (state.view === 'number' && state.labels) draw('number');
     applyZoom();
   });
 
