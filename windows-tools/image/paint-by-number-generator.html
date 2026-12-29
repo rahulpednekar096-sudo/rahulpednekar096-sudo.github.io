@@ -2,257 +2,61 @@
 <html lang="en">
 <head>
   <script src="/js/script.js" defer></script>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Paint by Number Artwork Generator — RDroid Apps</title>
-  <meta name="description" content="Create professional Paint by Number artwork assets directly in your browser. Generates WebP, Palette JSON, and Android PBNR v1 binary region maps.">
+  <meta name="description" content="Create Paint by Number artwork assets in your browser. Generate WebP, palette JSON and Android-compatible PBNR region files.">
   <link rel="canonical" href="https://rdroidapps.com/windows-tools/image/paint-by-number-generator.html">
-  <link rel="stylesheet" href="/css/style.css">
-  <link rel="stylesheet" href="/css/light-theme.css">
+  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/light-theme.css">
   <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <link rel="stylesheet" href="/windows-tools/image/css/paint-by-number-generator.css">
 </head>
 <body>
-  <div id="header-container"></div>
-  <div id="tools-links-container"></div>
-  <div id="menu-drawer-container"></div>
+  <div id="header-container"></div><div id="tools-links-container"></div><div id="menu-drawer-container"></div>
   <script>
-    if (window.jQuery) {
-      jQuery(function($){
-        $("#header-container").load("/components/header.html");
-        $("#menu-drawer-container").load("/components/menu-drawer.html");
-        $("#tools-links-container").load("/components/tools-quick-links.html");
-        $("#footer-container").load("/components/footer.html");
-      });
-    }
+    if (window.jQuery) jQuery(function($){$("#header-container").load("/components/header.html");$("#menu-drawer-container").load("/components/menu-drawer.html");$("#tools-links-container").load("/components/tools-quick-links.html");$("#footer-container").load("/components/footer.html");});
   </script>
-
-  <section class="pbn-hero">
-    <div class="pbn-hero-badge">🎨 Studio Asset Tool</div>
+  <section class="hero">
     <h1>Paint by Number Artwork Generator</h1>
-    <p>Convert any artwork into Android-compatible Paint-by-Number binary assets (PBNR v1), WebP images, and JSON palettes. 100% private, local browser execution.</p>
+    <h3>Create Android-compatible artwork files directly in your browser. Images are processed locally and are not uploaded.</h3>
   </section>
-
   <main class="pbn-wrap">
-
-    <!-- STEP 1: UPLOAD & CONFIGURATION -->
-    <section class="pbn-card">
-      <div class="pbn-card-header">
-        <span class="pbn-step">1</span>
-        <div>
-          <h2>Artwork & Engine Configuration</h2>
-          <p>Upload your reference image and fine-tune color quantization and region merging.</p>
-        </div>
-      </div>
-
-      <!-- Dropzone -->
-      <label class="pbn-drop" id="pbnDrop" for="pbnFile">
-        <div class="pbn-drop-icon">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-            <polyline points="17 8 12 3 7 8"></polyline>
-            <line x1="12" y1="3" x2="12" y2="15"></line>
-          </svg>
-        </div>
-        <strong>Choose an artwork image</strong>
-        <span>or drag and drop JPG, PNG or WebP file here</span>
-        <small>Recommended resolution: 1200×1600 or higher • Max 20 MB</small>
-      </label>
+    <section class="pbn-panel">
+      <h2>1. Choose original artwork</h2>
+      <label class="pbn-drop" id="pbnDrop" for="pbnFile"><strong>Choose an image</strong><span>or drop JPG, PNG or WebP here</span><small>Recommended: detailed artwork, landscape or portrait. Max 20 MB.</small></label>
       <input id="pbnFile" type="file" accept="image/jpeg,image/png,image/webp">
-
-      <div class="pbn-filemeta" id="pbnFileMeta">
-        <span class="pbn-file-icon">📄</span> <span id="pbnFileName">No image selected.</span>
-      </div>
-
-      <!-- Presets -->
-      <div class="pbn-presets">
-        <span class="pbn-presets-label">Quick Presets:</span>
-        <button type="button" class="btn-preset" data-colors="18" data-min="350" data-width="800">Easy / Kids (18 Colors)</button>
-        <button type="button" class="btn-preset active" data-colors="26" data-min="220" data-width="800">Standard (26 Colors)</button>
-        <button type="button" class="btn-preset" data-colors="36" data-min="100" data-width="1000">Detailed / Adult (36 Colors)</button>
-      </div>
-
-      <!-- Controls Grid -->
+      <div class="pbn-filemeta" id="pbnFileMeta">No image selected.</div>
       <div class="pbn-grid">
-        <div class="pbn-field">
-          <label for="pbnId">Artwork ID</label>
-          <input id="pbnId" value="artwork_002" maxlength="60" placeholder="e.g. artwork_002">
-        </div>
-
-        <div class="pbn-field">
-          <label for="pbnTitle">Title</label>
-          <input id="pbnTitle" value="Forest Stream &amp; Deer" maxlength="100" placeholder="e.g. Forest Stream & Deer">
-        </div>
-
-        <div class="pbn-field">
-          <label for="pbnOrder">Catalog Order #</label>
-          <input id="pbnOrder" type="number" value="2" min="1" max="999" placeholder="2">
-        </div>
-
-        <div class="pbn-field">
-          <label for="pbnColors">Palette Colors: <output id="pbnColorValue">26</output></label>
-          <input id="pbnColors" type="range" min="12" max="40" value="26">
-        </div>
-
-        <div class="pbn-field">
-          <label for="pbnMin">Min Region Area (px): <output id="pbnMinValue">220</output></label>
-          <input id="pbnMin" type="range" min="40" max="800" value="220">
-        </div>
-
-        <div class="pbn-field">
-          <label for="pbnWidth">Maximum Target Width</label>
-          <select id="pbnWidth">
-            <option value="600">600 px (Small)</option>
-            <option value="800" selected>800 px (Recommended)</option>
-            <option value="1000">1000 px (HD)</option>
-            <option value="1200">1200 px (Ultra HD)</option>
-          </select>
-        </div>
-
-        <div class="pbn-field">
-          <label for="pbnQuality">WebP Compression: <output id="pbnQualityValue">92%</output></label>
-          <input id="pbnQuality" type="range" min="75" max="100" value="92">
-        </div>
+        <label>Artwork ID<input id="pbnId" value="artwork_002" maxlength="60"></label>
+        <label>Title<input id="pbnTitle" value="Forest Stream &amp; Deer" maxlength="100"></label>
+        <label>Palette colors <output id="pbnColorValue">28</output><input id="pbnColors" type="range" min="8" max="48" value="28"></label>
+        <label>Minimum region area (pixels)<output id="pbnMinValue">35</output><input id="pbnMin" type="range" min="1" max="300" value="35"></label>
+        <label>Maximum width (pixels)<select id="pbnWidth"><option value="600">600</option><option value="800" selected>800</option><option value="1000">1000</option><option value="1200">1200</option></select></label>
+        <label>WebP quality <output id="pbnQualityValue">92%</output><input id="pbnQuality" type="range" min="75" max="100" value="92"></label>
       </div>
-
-      <div class="pbn-banner-info">
-        <strong>⚡ Android PBNR Compliance:</strong> Every pixel, including full background, borders, and bright regions, receives a paintable region ID (>0) and assigned color number.
-      </div>
-
-      <div class="pbn-actions">
-        <button class="btn btn-primary" id="pbnGenerate" disabled>
-          <span>🚀 Generate Artwork Assets</span>
-        </button>
-        <button class="btn btn-ghost" id="pbnReset">Reset All</button>
-      </div>
-
-      <div class="pbn-progress" id="pbnProgress" hidden>
-        <div class="pbn-progress-info">
-          <span id="pbnProgressText">Processing...</span>
-          <span id="pbnProgressPct">0%</span>
-        </div>
-        <div class="pbn-progress-track">
-          <div id="pbnProgressBar"></div>
-        </div>
-      </div>
-
-      <p class="pbn-status" id="pbnStatus" aria-live="polite">Select an image to start generation.</p>
+      <p class="pbn-note"><strong>Background rule:</strong> every pixel, including sky, ground, white areas and the image edges, receives a paintable region and a color number. No background is excluded.</p>
+      <div class="pbn-actions"><button class="btn btn-primary" id="pbnGenerate" disabled>Generate artwork</button><button class="btn btn-ghost" id="pbnReset">Reset</button></div>
+      <div class="pbn-progress" id="pbnProgress" hidden><div id="pbnProgressBar"></div></div>
+      <p class="pbn-status" id="pbnStatus" aria-live="polite">Select an image to begin.</p>
     </section>
-
-    <!-- STEP 2: PREVIEW & INTERACTIVE INSPECTION -->
-    <section class="pbn-card" id="pbnResults" hidden>
-      <div class="pbn-card-header">
-        <span class="pbn-step">2</span>
-        <div>
-          <h2>Preview & Vector Validation</h2>
-          <p>Inspect region outlines, check color numbers, and verify color clustering accuracy.</p>
-        </div>
-      </div>
-
-      <!-- Controls Bar -->
-      <div class="pbn-toolbar">
-        <div class="pbn-tabs" role="tablist">
-          <button class="active" data-view="number" role="tab" aria-selected="true">🔢 Numbered Outline</button>
-          <button data-view="color" role="tab" aria-selected="false">🎨 Quantized Colors</button>
-          <button data-view="original" role="tab" aria-selected="false">🖼️ Original Artwork</button>
-        </div>
-
-        <div class="pbn-zoom-controls">
-          <button type="button" id="btnZoomOut" title="Zoom Out">−</button>
-          <span id="zoomLevel">100%</span>
-          <button type="button" id="btnZoomIn" title="Zoom In">+</button>
-          <button type="button" id="btnZoomReset" title="Reset Zoom">Fit</button>
-        </div>
-      </div>
-
-      <!-- Interactive Canvas Viewport -->
-      <div class="pbn-preview-viewport" id="pbnViewport">
-        <canvas id="pbnCanvas"></canvas>
-      </div>
-
-      <!-- Statistics Dashboard -->
-      <div class="pbn-stats-grid" id="pbnStats"></div>
-
-      <!-- Palette Grid with Search & Copy -->
-      <div class="pbn-palette-header">
-        <h3>Extracted Palette Colors (<span id="paletteCount">0</span>)</h3>
-        <small>Click a color to highlight its regions on the preview canvas</small>
-      </div>
+    <section class="pbn-panel" id="pbnResults" hidden>
+      <h2>2. Preview and validate</h2>
+      <div class="pbn-tabs" role="tablist"><button class="active" data-view="number">Numbered outline</button><button data-view="color">Quantized colors</button><button data-view="original">Original</button></div>
+      <div class="pbn-preview"><canvas id="pbnCanvas"></canvas></div>
+      <div class="pbn-stats" id="pbnStats"></div>
       <div class="pbn-palette" id="pbnPalette"></div>
-
-      <!-- STEP 3: EXPORT & DEPLOYMENT -->
-      <div class="pbn-divider"></div>
-
-      <div class="pbn-card-header">
-        <span class="pbn-step">3</span>
-        <div>
-          <h2>Export & Deploy Assets</h2>
-          <p>Download ready-to-upload files formatted for Android <code>ArtworkResourceLoader</code>.</p>
-        </div>
-      </div>
-
-      <!-- Folder Structure Visualizer -->
-      <div class="pbn-file-tree">
-        <div class="pbn-tree-item">
-          <span class="pbn-tree-folder">📁 /paint-by-number/</span>
-        </div>
-        <div class="pbn-tree-item pbn-indent">
-          <span class="pbn-tree-file">📷 images/<strong id="pbnOutImage">artwork_002.webp</strong></span>
-          <button type="button" class="btn-sub-dl" id="dlWebp">Download WebP</button>
-        </div>
-        <div class="pbn-tree-item pbn-indent">
-          <span class="pbn-tree-file">🎨 palettes/<strong id="pbnOutPalette">artwork_002.json</strong></span>
-          <button type="button" class="btn-sub-dl" id="dlJson">Download JSON</button>
-        </div>
-        <div class="pbn-tree-item pbn-indent">
-          <span class="pbn-tree-file">🧩 regions/<strong id="pbnOutRegions">artwork_002.regions</strong></span>
-          <button type="button" class="btn-sub-dl" id="dlRegions">Download PBNR</button>
-        </div>
-        <div class="pbn-tree-item pbn-indent">
-          <span class="pbn-tree-file">📄 <strong>catalog.json</strong></span>
-          <button type="button" class="btn-sub-dl" id="dlCatalog">Download Catalog</button>
-        </div>
-      </div>
-
-      <div class="pbn-actions">
-        <button class="btn btn-primary btn-lg" id="pbnDownload" disabled>
-          📦 Download Complete Asset Bundle (ZIP)
-        </button>
-        <button class="btn btn-secondary" id="pbnDownloadCatalog" disabled>
-          📋 Download catalog.json
-        </button>
-      </div>
-
+      <p class="pbn-note">The numbered preview shows the generated region boundaries and a number near each region's interior. Very small regions may not display a readable number at this zoom, but remain paintable.</p>
+      <h2>3. Export files</h2>
+      <p>Export creates the exact folder layout expected by the Android ArtworkResourceLoader.</p>
+      <div class="pbn-filelist"><code>images/<span id="pbnOutImage">artwork_002.webp</span></code><code>palettes/<span id="pbnOutPalette">artwork_002.json</span></code><code>regions/<span id="pbnOutRegions">artwork_002.regions</span></code><code>catalog.json</code></div>
+      <div class="pbn-actions"><button class="btn btn-primary" id="pbnDownload" disabled>Download artwork ZIP</button><button class="btn btn-ghost" id="pbnDownloadCatalog" disabled>Download catalog.json</button></div>
       <p class="pbn-status" id="pbnExportStatus"></p>
     </section>
-
-    <!-- TECHNICAL HELP SECTION -->
-    <section class="pbn-card pbn-help">
-      <h2>Technical Specifications & PBNR Binary Format</h2>
-      <div class="pbn-help-grid">
-        <div class="pbn-help-box">
-          <h4>🔒 Client-Side Privacy</h4>
-          <p>Processing runs 100% inside your web browser. No image data or assets are ever uploaded to any server.</p>
-        </div>
-        <div class="pbn-help-box">
-          <h4>⚡ PBNR v1 Structure</h4>
-          <p>Outputs Big-Endian binary format with <code>0x50424E52</code> magic header, 24-byte header structure, region color mapping table, and 16/32-bit pixel matrix.</p>
-        </div>
-        <div class="pbn-help-box">
-          <h4>🎨 Perceptual CIE Lab</h4>
-          <p>Uses 3D perceptual CIE Lab color space for k-means quantization to ensure realistic gradient transitions and natural color separation.</p>
-        </div>
-        <div class="pbn-help-box">
-          <h4>🧩 Connected Region Merging</h4>
-          <p>Intelligently merges tiny artifacts (< min region area) with neighboring regions of closest color similarity and longest shared border.</p>
-        </div>
-      </div>
+    <section class="pbn-panel pbn-help">
+      <h2>Important technical notes</h2>
+      <ul><li>Processing runs in this browser tab. The selected image is not sent to RDroid Apps.</li><li>The .regions file uses the PBNR v1 big-endian format read by the app's RegionMapReader.kt.</li><li>All pixels are assigned IDs from 1 through regionCount; region ID 0 is never used.</li><li>Review the preview and test the exported files in a development build before publishing artwork.</li><li>For large images or many regions, use a modern desktop browser and keep this tab open during processing.</li></ul>
     </section>
-
   </main>
-
   <div id="footer-container"></div>
   <script src="/windows-tools/image/js/paint-by-number-generator.js"></script>
-</body>
-</html>
+</body></html>
