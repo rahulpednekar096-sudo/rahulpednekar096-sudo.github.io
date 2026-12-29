@@ -1,15 +1,14 @@
 /*
- * RDroid Apps - Paint by Number Artwork Generator
- * Edge-aware colour quantisation + connected-component region generation.
- * PBNR v1 binary output is compatible with the Android RegionMapReader.
- * All pixels, including the complete background and image edges, are paintable.
+ * RDroid Apps - Paint by Number Artwork Generator (Studio Pro Edition)
+ * Edge-aware CIE Lab perceptual color quantization + connected-component region engine.
+ * Generates PBNR v1 binary format fully compatible with Android RegionMapReader.kt.
  */
 (() => {
   'use strict';
 
   const $ = id => document.getElementById(id);
   const MAX_FILE_BYTES = 20 * 1024 * 1024;
-  const MAX_PIXELS = 2_500_000;
+  const MAX_PIXELS = 3_500_000;
   const MAX_HEIGHT = 1600;
   const MAX_REGIONS = 65535;
   const ID_PATTERN = /^[A-Za-z0-9_-]{1,60}$/;
@@ -24,6 +23,8 @@
     width: 0,
     height: 0,
     view: 'number',
+    zoom: 1.0,
+    selectedColor: null,
     imageBlob: null,
     regionsBlob: null,
     paletteText: null
@@ -42,25 +43,42 @@
   const setProgress = (pct, msg) => {
     const wrap = $('pbnProgress');
     const bar = $('pbnProgressBar');
+    const txt = $('pbnProgressText');
+    const pPct = $('pbnProgressPct');
+
     if (wrap && bar) {
       wrap.hidden = false;
       bar.style.width = Math.max(0, Math.min(100, pct)) + '%';
+      if (pPct) pPct.textContent = Math.round(pct) + '%';
+      if (txt && msg) txt.textContent = msg;
     }
     if (msg) setStatus(msg);
   };
 
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, v));
-  const yieldUI = () => new Promise(resolve => setTimeout(resolve, 0));
+  const yieldUI = () => new Promise(resolve => setTimeout(resolve, 10));
 
   const toHex = ([r, g, b]) =>
     '#' + [r, g, b].map(v => clamp(Math.round(v), 0, 255).toString(16).padStart(2, '0')).join('').toUpperCase();
 
-  function bindSliders() {
+  function triggerDownload(blob, filename) {
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.append(link);
+    link.click();
+    link.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 2000);
+  }
+
+  function bindSlidersAndPresets() {
     const bindings = [
       ['pbnColors', 'pbnColorValue', v => v],
       ['pbnMin', 'pbnMinValue', v => v],
       ['pbnQuality', 'pbnQualityValue', v => v + '%']
     ];
+
     for (const [inputId, outId, fmt] of bindings) {
       const input = $(inputId);
       const out = $(outId);
@@ -69,6 +87,30 @@
         out.textContent = fmt(input.value);
       });
     }
+
+    // Presets
+    document.querySelectorAll('.btn-preset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.btn-preset').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        const colors = btn.dataset.colors;
+        const minArea = btn.dataset.min;
+        const w = btn.dataset.width;
+
+        if (colors) {
+          $('pbnColors').value = colors;
+          $('pbnColorValue').textContent = colors;
+        }
+        if (minArea) {
+          $('pbnMin').value = minArea;
+          $('pbnMinValue').textContent = minArea;
+        }
+        if (w) {
+          $('pbnWidth').value = w;
+        }
+      });
+    });
   }
 
   function resetExportButtons() {
@@ -80,11 +122,11 @@
   function setFile(file) {
     if (!file) return;
     if (!/^image\/(jpeg|png|webp)$/.test(file.type)) {
-      setStatus('Please choose a JPG, PNG or WebP image.');
+      setStatus('Please select a valid JPG, PNG, or WebP image.');
       return;
     }
     if (file.size > MAX_FILE_BYTES) {
-      setStatus('Image is larger than 20 MB.');
+      setStatus('Image file exceeds the 20 MB limit.');
       return;
     }
 
@@ -97,11 +139,11 @@
     state.regionsBlob = null;
     state.paletteText = null;
 
-    $('pbnFileMeta').textContent = `${file.name} · ${(file.size / 1048576).toFixed(2)} MB`;
+    $('pbnFileName').textContent = `${file.name} (${(file.size / (1024 * 1024)).toFixed(2)} MB)`;
     $('pbnGenerate').disabled = false;
     $('pbnResults').hidden = true;
     resetExportButtons();
-    setStatus('Image selected. Recommended starting point: 24–30 palette colours and 180–300 px minimum region area.');
+    setStatus('Image loaded! Click "Generate Artwork Assets" to begin processing.');
   }
 
   function bindDropZone() {
@@ -129,30 +171,25 @@
     });
   }
 
+  // CIE Lab Color conversions
   function rgbToLab(r, g, b) {
     const lin = v => {
       const n = v / 255;
       return n <= 0.04045 ? n / 12.92 : Math.pow((n + 0.055) / 1.055, 2.4);
     };
-    const rl = lin(r);
-    const gl = lin(g);
-    const bl = lin(b);
+    const rl = lin(r), gl = lin(g), bl = lin(b);
 
     const x = (rl * 0.4124564 + gl * 0.3575761 + bl * 0.1804375) / 0.95047;
-    const y = rl * 0.2126729 + gl * 0.7151522 + bl * 0.0721750;
+    const y = (rl * 0.2126729 + gl * 0.7151522 + bl * 0.0721750);
     const z = (rl * 0.0193339 + gl * 0.1191920 + bl * 0.9503041) / 1.08883;
 
     const f = v => (v > 0.0088564517 ? Math.cbrt(v) : 7.787037 * v + 16 / 116);
-    const fx = f(x);
-    const fy = f(y);
-    const fz = f(z);
+    const fx = f(x), fy = f(y), fz = f(z);
     return [116 * fy - 16, 500 * (fx - fy), 200 * (fy - fz)];
   }
 
   function labDist2(a, b) {
-    const dL = a[0] - b[0];
-    const da = a[1] - b[1];
-    const db = a[2] - b[2];
+    const dL = a[0] - b[0], da = a[1] - b[1], db = a[2] - b[2];
     return dL * dL + da * da + db * db;
   }
 
@@ -227,8 +264,7 @@
       const sums = Array.from({ length: k }, () => [0, 0, 0, 0]);
       for (let i = 0; i < samples.length; i++) {
         const s = samples[i];
-        let bestIdx = 0;
-        let bestDist = Infinity;
+        let bestIdx = 0, bestDist = Infinity;
         for (let c = 0; c < k; c++) {
           const d = labDist2(s, centers[c]);
           if (d < bestDist) {
@@ -237,10 +273,7 @@
           }
         }
         const sum = sums[bestIdx];
-        sum[0] += s[0];
-        sum[1] += s[1];
-        sum[2] += s[2];
-        sum[3]++;
+        sum[0] += s[0]; sum[1] += s[1]; sum[2] += s[2]; sum[3]++;
       }
       for (let c = 0; c < k; c++) {
         if (sums[c][3] > 0) {
@@ -253,11 +286,8 @@
     const tmp = [0, 0, 0];
     for (let i = 0; i < pixelCount; i++) {
       const base = i * 3;
-      tmp[0] = labFlat[base];
-      tmp[1] = labFlat[base + 1];
-      tmp[2] = labFlat[base + 2];
-      let bestIdx = 0;
-      let bestDist = Infinity;
+      tmp[0] = labFlat[base]; tmp[1] = labFlat[base + 1]; tmp[2] = labFlat[base + 2];
+      let bestIdx = 0, bestDist = Infinity;
       for (let c = 0; c < k; c++) {
         const d = labDist2(tmp, centers[c]);
         if (d < bestDist) {
@@ -283,8 +313,7 @@
       if (labels[start] !== 0) continue;
       const id = ++count;
       const col = q[start];
-      let head = 0;
-      let tail = 0;
+      let head = 0, tail = 0;
       queue[tail++] = start;
       labels[start] = id;
 
@@ -295,31 +324,19 @@
 
         if (x > 0) {
           const a = p - 1;
-          if (labels[a] === 0 && q[a] === col) {
-            labels[a] = id;
-            queue[tail++] = a;
-          }
+          if (labels[a] === 0 && q[a] === col) { labels[a] = id; queue[tail++] = a; }
         }
         if (x + 1 < w) {
           const a = p + 1;
-          if (labels[a] === 0 && q[a] === col) {
-            labels[a] = id;
-            queue[tail++] = a;
-          }
+          if (labels[a] === 0 && q[a] === col) { labels[a] = id; queue[tail++] = a; }
         }
         if (y > 0) {
           const a = p - w;
-          if (labels[a] === 0 && q[a] === col) {
-            labels[a] = id;
-            queue[tail++] = a;
-          }
+          if (labels[a] === 0 && q[a] === col) { labels[a] = id; queue[tail++] = a; }
         }
         if (y + 1 < h) {
           const a = p + w;
-          if (labels[a] === 0 && q[a] === col) {
-            labels[a] = id;
-            queue[tail++] = a;
-          }
+          if (labels[a] === 0 && q[a] === col) { labels[a] = id; queue[tail++] = a; }
         }
       }
       sizes[id] = tail;
@@ -342,9 +359,7 @@
         const id = labels[p];
         sizes[id]++;
         const c = centers[colors[id]];
-        labSums[id][0] += c[0];
-        labSums[id][1] += c[1];
-        labSums[id][2] += c[2];
+        labSums[id][0] += c[0]; labSums[id][1] += c[1]; labSums[id][2] += c[2];
       }
 
       const adj = Array.from({ length: count + 1 }, () => new Map());
@@ -388,8 +403,7 @@
       for (const id0 of small) {
         const id = find(id0);
         if (id !== id0) continue;
-        let best = 0;
-        let bestScore = Infinity;
+        let best = 0, bestScore = Infinity;
         const ca = [labSums[id][0] / sizes[id], labSums[id][1] / sizes[id], labSums[id][2] / sizes[id]];
 
         for (const [other0, edgeLen] of adj[id]) {
@@ -453,6 +467,7 @@
     return { labels: out, count: finalCount, colors: finalColors, sizes: finalSizes };
   }
 
+  // Generate binary PBNR v1 file
   function makeRegionFile(labels, w, h, regionCount, regionColors) {
     const useShort = regionCount <= MAX_REGIONS;
     const bytesPer = useShort ? 2 : 4;
@@ -460,18 +475,20 @@
     const view = new DataView(buffer);
     let o = 0;
 
-    view.setUint32(o, 0x50424e52, false); o += 4;
-    view.setUint32(o, 1, false); o += 4;
-    view.setUint32(o, w, false); o += 4;
-    view.setUint32(o, h, false); o += 4;
-    view.setUint32(o, regionCount, false); o += 4;
-    view.setUint32(o, useShort ? 1 : 2, false); o += 4;
+    view.setUint32(o, 0x50424e52, false); o += 4; // Magic: PBNR
+    view.setUint32(o, 1, false); o += 4;          // Version: 1
+    view.setUint32(o, w, false); o += 4;          // Width
+    view.setUint32(o, h, false); o += 4;          // Height
+    view.setUint32(o, regionCount, false); o += 4;// Region Count
+    view.setUint32(o, useShort ? 1 : 2, false); o += 4; // FormatType
 
+    // Region -> Color mapping
     for (let id = 1; id <= regionCount; id++) {
       view.setUint32(o, id, false); o += 4;
       view.setUint32(o, regionColors[id] + 1, false); o += 4;
     }
 
+    // Pixels matrix
     for (let i = 0; i < labels.length; i++) {
       const lbl = labels[i];
       if (useShort) {
@@ -484,7 +501,8 @@
     return new Blob([buffer], { type: 'application/octet-stream' });
   }
 
-  function draw(view) {
+  // Draw preview canvas with Zoom support & color highlight
+  function draw(viewMode) {
     if (!state.labels) return;
     const canvas = $('pbnCanvas');
     const ctx = canvas.getContext('2d');
@@ -497,29 +515,48 @@
 
     const img = ctx.createImageData(w, h);
     const d = img.data;
+    const selColor = state.selectedColor;
+
     for (let p = 0; p < n; p++) {
       const i = p * 4;
       const id = state.labels[p];
-      const col = state.palette[state.regions.colors[id]].rgb;
-      if (view === 'original') {
+      const colorNum = state.regions.colors[id] + 1;
+      const col = state.palette[colorNum - 1].rgb;
+
+      if (viewMode === 'original') {
         d[i] = state.source[i];
         d[i + 1] = state.source[i + 1];
         d[i + 2] = state.source[i + 2];
-      } else if (view === 'color') {
-        d[i] = col[0];
-        d[i + 1] = col[1];
-        d[i + 2] = col[2];
+      } else if (viewMode === 'color') {
+        if (selColor !== null && colorNum !== selColor) {
+          // Dim non-selected colors
+          d[i] = Math.round(col[0] * 0.35 + 160);
+          d[i + 1] = Math.round(col[1] * 0.35 + 160);
+          d[i + 2] = Math.round(col[2] * 0.35 + 160);
+        } else {
+          d[i] = col[0];
+          d[i + 1] = col[1];
+          d[i + 2] = col[2];
+        }
       } else {
-        d[i] = 255;
-        d[i + 1] = 255;
-        d[i + 2] = 255;
+        // Numbered view background
+        if (selColor !== null && colorNum === selColor) {
+          d[i] = 254;
+          d[i + 1] = 243;
+          d[i + 2] = 199; // Soft yellow highlight
+        } else {
+          d[i] = 255;
+          d[i + 1] = 255;
+          d[i + 2] = 255;
+        }
       }
       d[i + 3] = 255;
     }
     ctx.putImageData(img, 0, 0);
 
-    if (view !== 'number') return;
+    if (viewMode !== 'number') return;
 
+    // Draw borders
     const bd = ctx.createImageData(w, h);
     const bdata = bd.data;
     for (let y = 0; y < h; y++) {
@@ -534,15 +571,16 @@
           (y + 1 < h && state.labels[p + w] !== id);
         if (isEdge) {
           const i = p * 4;
-          bdata[i] = 24;
-          bdata[i + 1] = 24;
-          bdata[i + 2] = 24;
+          bdata[i] = 30;
+          bdata[i + 1] = 41;
+          bdata[i + 2] = 59;
           bdata[i + 3] = 255;
         }
       }
     }
     ctx.putImageData(bd, 0, 0);
 
+    // Calculate region centroids for text placement
     const stats = Array.from({ length: state.regionCount + 1 }, () => ({
       sumX: 0, sumY: 0, count: 0, minX: w, minY: h, maxX: 0, maxY: 0
     }));
@@ -560,11 +598,11 @@
       if (y > s.maxY) s.maxY = y;
     }
 
-    const minLabelArea = Math.max(90, Number($('pbnMin').value) * 0.55);
-    ctx.fillStyle = '#111827';
+    const minLabelArea = Math.max(80, Number($('pbnMin').value) * 0.5);
+    ctx.fillStyle = '#0f172a';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+    ctx.strokeStyle = 'rgba(255,255,255,0.95)';
     ctx.lineJoin = 'round';
 
     for (let id = 1; id <= state.regionCount; id++) {
@@ -575,10 +613,10 @@
 
       let bestIdx = -1;
       let bestDist = Infinity;
-      const y0 = Math.max(0, Math.floor(cy) - 12);
-      const y1 = Math.min(h - 1, Math.ceil(cy) + 12);
-      const x0 = Math.max(0, Math.floor(cx) - 12);
-      const x1 = Math.min(w - 1, Math.ceil(cx) + 12);
+      const y0 = Math.max(0, Math.floor(cy) - 10);
+      const y1 = Math.min(h - 1, Math.ceil(cy) + 10);
+      const x0 = Math.max(0, Math.floor(cx) - 10);
+      const x1 = Math.min(w - 1, Math.ceil(cx) + 10);
 
       for (let y = y0; y <= y1; y++) {
         const row = y * w;
@@ -597,11 +635,11 @@
       const x = bestIdx % w;
       const y = (bestIdx / w) | 0;
       const span = Math.min(s.maxX - s.minX + 1, s.maxY - s.minY + 1);
-      const fontSize = clamp(Math.min(Math.sqrt(s.count) * 0.2, span * 0.52), 7, 13);
+      const fontSize = clamp(Math.min(Math.sqrt(s.count) * 0.22, span * 0.55), 7, 14);
       const label = String(state.regions.colors[id] + 1);
 
-      ctx.font = `bold ${fontSize.toFixed(1)}px Arial, sans-serif`;
-      ctx.lineWidth = 2.2;
+      ctx.font = `800 ${fontSize.toFixed(1)}px system-ui, sans-serif`;
+      ctx.lineWidth = 2.4;
       ctx.strokeText(label, x, y);
       ctx.fillText(label, x, y);
     }
@@ -610,20 +648,54 @@
   function renderPalette() {
     const box = $('pbnPalette');
     box.innerHTML = '';
+    $('paletteCount').textContent = state.palette.length;
+
     for (const item of state.palette) {
       const swatch = document.createElement('span');
       swatch.className = 'pbn-swatch';
+      if (state.selectedColor === item.number) swatch.classList.add('active');
+
       const chip = document.createElement('i');
       chip.style.background = item.hex;
-      swatch.append(chip, document.createTextNode(`${item.number} ${item.hex}`));
+
+      swatch.append(chip, document.createTextNode(`#${item.number} ${item.hex}`));
+
+      swatch.addEventListener('click', () => {
+        if (state.selectedColor === item.number) {
+          state.selectedColor = null;
+          swatch.classList.remove('active');
+        } else {
+          state.selectedColor = item.number;
+          document.querySelectorAll('.pbn-swatch').forEach(s => s.classList.remove('active'));
+          swatch.classList.add('active');
+        }
+        draw(state.view);
+      });
+
       box.append(swatch);
     }
+  }
+
+  function setupZoomControls() {
+    const canvas = $('pbnCanvas');
+    const zoomText = $('zoomLevel');
+
+    const updateZoom = (newZoom) => {
+      state.zoom = clamp(newZoom, 0.5, 3.0);
+      canvas.style.transform = `scale(${state.zoom})`;
+      canvas.style.transformOrigin = 'top center';
+      if (zoomText) zoomText.textContent = `${Math.round(state.zoom * 100)}%`;
+    };
+
+    $('btnZoomIn').addEventListener('click', () => updateZoom(state.zoom + 0.25));
+    $('btnZoomOut').addEventListener('click', () => updateZoom(state.zoom - 0.25));
+    $('btnZoomReset').addEventListener('click', () => updateZoom(1.0));
   }
 
   function getValidatedArtworkId() {
     const id = $('pbnId').value.trim();
     if (!ID_PATTERN.test(id)) {
-      throw new Error('Artwork ID may contain only letters, numbers, underscore and hyphen.');
+      throw new Error('Artwork ID must contain only letters, numbers, underscores or hyphens.');
     }
     return id;
   }
@@ -641,20 +713,21 @@
       const maxW = Number($('pbnWidth').value);
       const quality = Number($('pbnQuality').value) / 100;
 
-      setProgress(4, 'Loading original image…');
+      setProgress(5, 'Loading and scaling original image…');
       objectUrl = URL.createObjectURL(state.file);
       const img = new Image();
       await new Promise((resolve, reject) => {
         img.onload = resolve;
-        img.onerror = () => reject(new Error('Could not decode the selected image.'));
+        img.onerror = () => reject(new Error('Failed to load image file.'));
         img.src = objectUrl;
       });
 
       const scale = Math.min(1, maxW / img.naturalWidth, MAX_HEIGHT / img.naturalHeight);
       const w = Math.max(1, Math.round(img.naturalWidth * scale));
       const h = Math.max(1, Math.round(img.naturalHeight * scale));
+
       if (w * h > MAX_PIXELS) {
-        throw new Error('Image is too large after resizing. Choose a smaller maximum width.');
+        throw new Error('Resized image pixel count exceeds maximum allowed limit.');
       }
 
       const canvas = document.createElement('canvas');
@@ -670,39 +743,40 @@
       state.width = w;
       state.height = h;
 
-      setProgress(16, 'Analysing colours in perceptual Lab colour space…');
+      setProgress(20, 'Clustering colors in CIE Lab space…');
       await yieldUI();
       const quant = quantizeLab(raw.data, k);
 
-      setProgress(45, 'Preserving connected shapes and finding regions…');
+      setProgress(50, 'Extracting contiguous shape regions…');
       await yieldUI();
       const components = connectedComponents(quant.q, w, h);
 
-      setProgress(66, 'Merging tiny regions while respecting neighbouring colours…');
+      setProgress(70, 'Merging small regions for optimal paintability…');
       await yieldUI();
       const regions = mergeSmallRegions(components, w, h, minArea, quant.centers);
 
       if (regions.count > MAX_REGIONS) {
-        throw new Error('More than 65,535 regions were generated. Increase minimum region area or reduce maximum width.');
-      }
-      if (regions.labels.some(v => v <= 0 || v > regions.count)) {
-        throw new Error('Validation failed: some pixels do not have a valid paintable region.');
+        throw new Error(`Total regions (${regions.count}) exceed max limit 65,535. Increase minimum region area.`);
       }
 
       state.labels = regions.labels;
       state.regions = regions;
       state.regionCount = regions.count;
+      state.selectedColor = null;
+
       state.palette = quant.centers.map((lab, idx) => {
         const rgb = labToRgb(lab[0], lab[1], lab[2]);
         return { number: idx + 1, hex: toHex(rgb), rgb };
       });
+
       state.paletteText = JSON.stringify({
         version: 1,
         colors: state.palette.map(p => ({ number: p.number, hex: p.hex }))
       }, null, 2);
 
-      setProgress(84, 'Encoding WebP image and Android PBNR region map…');
+      setProgress(88, 'Encoding WebP image and PBNR binary format…');
       await yieldUI();
+
       state.imageBlob = await new Promise((resolve, reject) => {
         canvas.toBlob(
           blob => (blob ? resolve(blob) : reject(new Error('WebP encoding failed.'))),
@@ -710,27 +784,30 @@
           quality
         );
       });
+
       state.regionsBlob = makeRegionFile(state.labels, w, h, state.regionCount, regions.colors);
 
       $('pbnOutImage').textContent = `${id}.webp`;
       $('pbnOutPalette').textContent = `${id}.json`;
       $('pbnOutRegions').textContent = `${id}.regions`;
 
+      // Build statistics UI
       const statsBox = $('pbnStats');
       statsBox.innerHTML = '';
       const smallest = regions.count > 0 ? Math.min(...regions.sizes.slice(1)) : 0;
-      const statRows = [
-        ['Image size', `${w} × ${h}`],
-        ['Regions', state.regionCount.toLocaleString()],
-        ['Palette colors', state.palette.length],
-        ['Paintable pixels', (w * h).toLocaleString()],
-        ['Non-paintable pixels', '0'],
-        ['Smallest region', `${smallest} px`]
+      const statsData = [
+        ['Resolution', `${w} × ${h} px`],
+        ['Total Regions', state.regionCount.toLocaleString()],
+        ['Palette Colors', state.palette.length],
+        ['Paintable Pixels', (w * h).toLocaleString()],
+        ['PBNR File Size', `${(state.regionsBlob.size / 1024).toFixed(1)} KB`],
+        ['Min Region Size', `${smallest} px`]
       ];
-      for (const [label, val] of statRows) {
+
+      for (const [title, val] of statsData) {
         const card = document.createElement('div');
-        card.className = 'pbn-stat';
-        card.textContent = `${label}: ${val}`;
+        card.className = 'pbn-stat-card';
+        card.innerHTML = `<span class="title">${title}</span><span class="value">${val}</span>`;
         statsBox.append(card);
       }
 
@@ -743,10 +820,11 @@
       syncTabs('number');
       draw('number');
 
-      setProgress(100, 'Generation complete. Check the numbered outline and colour preview before exporting.');
+      setProgress(100, 'Generation complete! Review preview and export files.');
       setTimeout(() => {
         $('pbnProgress').hidden = true;
-      }, 1000);
+      }, 1200);
+
     } catch (err) {
       console.error(err);
       setStatus('Generation failed: ' + err.message);
@@ -786,7 +864,7 @@
         if (parsed && Array.isArray(parsed.artworks)) existing = parsed;
       }
     } catch (_err) {
-      // Fallback to empty catalog when offline or first export.
+      // Fallback
     }
 
     const artworks = existing.artworks.filter(a => a && a.id !== id);
@@ -795,27 +873,17 @@
     return { version: Math.max(2, Number(existing.version) || 1), artworks };
   }
 
-  function triggerDownload(blob, filename) {
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = filename;
-    document.body.append(link);
-    link.click();
-    link.remove();
-    setTimeout(() => URL.revokeObjectURL(url), 2000);
-  }
-
   async function downloadZip() {
     if (!state.regionsBlob || !state.imageBlob) return;
     if (typeof window.JSZip !== 'function') {
-      setExportStatus('Export failed: JSZip library is not loaded.');
+      setExportStatus('Export failed: JSZip library missing.');
       return;
     }
     try {
       const id = getValidatedArtworkId();
       const catalogData = await buildCatalog();
       const zip = new window.JSZip();
+
       zip.file(`images/${id}.webp`, state.imageBlob);
       zip.file(`palettes/${id}.json`, state.paletteText);
       zip.file(`regions/${id}.regions`, state.regionsBlob);
@@ -823,7 +891,7 @@
 
       const blob = await zip.generateAsync({ type: 'blob' });
       triggerDownload(blob, `${id}-paint-by-number-assets.zip`);
-      setExportStatus('ZIP generated. Verify catalog.json order and IDs before publishing.');
+      setExportStatus('ZIP package generated successfully!');
     } catch (err) {
       setExportStatus('Export failed: ' + err.message);
     }
@@ -841,6 +909,30 @@
     }
   }
 
+  // Individual Sub Downloads
+  function bindSubDownloads() {
+    $('dlWebp').addEventListener('click', () => {
+      if (!state.imageBlob) return;
+      const id = getValidatedArtworkId();
+      triggerDownload(state.imageBlob, `${id}.webp`);
+    });
+
+    $('dlJson').addEventListener('click', () => {
+      if (!state.paletteText) return;
+      const id = getValidatedArtworkId();
+      const blob = new Blob([state.paletteText], { type: 'application/json' });
+      triggerDownload(blob, `${id}.json`);
+    });
+
+    $('dlRegions').addEventListener('click', () => {
+      if (!state.regionsBlob) return;
+      const id = getValidatedArtworkId();
+      triggerDownload(state.regionsBlob, `${id}.regions`);
+    });
+
+    $('dlCatalog').addEventListener('click', downloadCatalogOnly);
+  }
+
   function resetAll() {
     state.file = null;
     state.source = null;
@@ -850,18 +942,22 @@
     state.imageBlob = null;
     state.regionsBlob = null;
     state.paletteText = null;
+    state.selectedColor = null;
 
     $('pbnFile').value = '';
-    $('pbnFileMeta').textContent = 'No image selected.';
+    $('pbnFileName').textContent = 'No image selected.';
     $('pbnResults').hidden = true;
     $('pbnGenerate').disabled = true;
     $('pbnProgress').hidden = true;
     resetExportButtons();
-    setStatus('Select an image to begin.');
+    setStatus('Select an image to start generation.');
   }
 
-  bindSliders();
+  // Initialize Event Listeners
+  bindSlidersAndPresets();
   bindDropZone();
+  setupZoomControls();
+  bindSubDownloads();
 
   $('pbnGenerate').addEventListener('click', generate);
   $('pbnReset').addEventListener('click', resetAll);
