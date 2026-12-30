@@ -1,11 +1,13 @@
 <!doctype html>
 <html lang="en">
+
 <head>
   <script src="/js/script.js" defer></script>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Paint by Number Artwork Generator — RDroid Apps</title>
-  <meta name="description" content="Create professional Paint by Number artwork assets directly in your browser. Generates WebP, Palette JSON, and Android PBNR v1 binary region maps with internal line-art preservation.">
+  <meta name="description"
+    content="Create professional Paint by Number artwork assets directly in your browser. Generates WebP, Palette JSON, and Android PBNR v1 binary region maps with internal line-art preservation.">
   <link rel="canonical" href="https://rdroidapps.com/windows-tools/image/paint-by-number-generator.html">
   <link rel="stylesheet" href="/css/style.css">
   <link rel="stylesheet" href="/css/light-theme.css">
@@ -13,13 +15,14 @@
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
   <link rel="stylesheet" href="/windows-tools/image/css/paint-by-number-generator.css">
 </head>
+
 <body>
   <div id="header-container"></div>
   <div id="tools-links-container"></div>
   <div id="menu-drawer-container"></div>
   <script>
     if (window.jQuery) {
-      jQuery(function($){
+      jQuery(function ($) {
         $("#header-container").load("/components/header.html");
         $("#menu-drawer-container").load("/components/menu-drawer.html");
         $("#tools-links-container").load("/components/tools-quick-links.html");
@@ -31,7 +34,8 @@
   <section class="pbn-hero">
     <div class="pbn-hero-badge">🎨 Studio Asset Generator</div>
     <h1>Paint by Number Artwork Generator</h1>
-    <p>Convert any artwork into Android-compatible Paint-by-Number binary assets (PBNR v1), WebP images, and JSON palettes. Featuring <strong>Sobel Internal Line-Art &amp; Bark/Vein Line Preservation</strong>!</p>
+    <p>Convert any artwork into Android-compatible Paint-by-Number binary assets (PBNR v1), WebP images, and JSON
+      palettes. Featuring <strong>Sobel Internal Line-Art &amp; Bark/Vein Line Preservation</strong>!</p>
   </section>
 
   <main class="pbn-wrap">
@@ -42,14 +46,16 @@
         <span class="pbn-step">1</span>
         <div>
           <h2>Artwork & Engine Configuration</h2>
-          <p>Upload your reference image and fine-tune internal line protection, color quantization, and region merging.</p>
+          <p>Upload your reference image and fine-tune internal line protection, color quantization, and region merging.
+          </p>
         </div>
       </div>
 
       <!-- Dropzone -->
       <label class="pbn-drop" id="pbnDrop" for="pbnFile">
         <div class="pbn-drop-icon">
-          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
             <polyline points="17 8 12 3 7 8"></polyline>
             <line x1="12" y1="3" x2="12" y2="15"></line>
@@ -68,9 +74,12 @@
       <!-- Presets -->
       <div class="pbn-presets">
         <span class="pbn-presets-label">Quick Presets:</span>
-        <button type="button" class="btn-preset" data-colors="20" data-min="300" data-width="800" data-line="50">Easy / Kids</button>
-        <button type="button" class="btn-preset active" data-colors="32" data-min="140" data-width="800" data-line="55">Standard (All Lines Preserved)</button>
-        <button type="button" class="btn-preset" data-colors="42" data-min="60" data-width="1000" data-line="65">High Detail (Internal Bark & Veins)</button>
+        <button type="button" class="btn-preset" data-colors="20" data-min="300" data-width="800" data-line="50">Easy /
+          Kids</button>
+        <button type="button" class="btn-preset active" data-colors="32" data-min="10" data-width="800"
+          data-line="55">Standard (All Lines Preserved)</button>
+        <button type="button" class="btn-preset" data-colors="64" data-min="5" data-width="1000" data-line="60">High
+          Detail (Internal Bark & Veins)</button>
       </div>
 
       <!-- Controls Grid -->
@@ -91,35 +100,35 @@
         </div>
 
         <div class="pbn-field">
-          <label for="pbnColors">Palette Colors: <output id="pbnColorValue">32</output></label>
-          <input id="pbnColors" type="range" min="12" max="50" value="32">
+          <label for="pbnColors">Palette Colors: <output id="pbnColorValue">64</output></label>
+          <input id="pbnColors" type="range" min="12" max="100" value="64">
         </div>
 
         <div class="pbn-field">
           <label for="pbnLineArt">Internal Line-Art Protection</label>
           <select id="pbnLineArt">
-            <option value="enabled" selected>Preserve All Lines (Internal & Outer)</option>
-            <option value="strict">Strict Line Detection (Bark, Veins, Contours)</option>
+            <option value="enabled">Preserve All Lines (Internal & Outer)</option>
+            <option value="strict" selected>Strict Line Detection (Bark, Veins, Contours)</option>
             <option value="disabled">Disabled (Standard Photos)</option>
           </select>
         </div>
 
         <div class="pbn-field">
-          <label for="pbnLineThresh">Line Sensitivity: <output id="pbnLineThreshValue">55</output></label>
-          <input id="pbnLineThresh" type="range" min="20" max="95" value="55">
+          <label for="pbnLineThresh">Line Sensitivity: <output id="pbnLineThreshValue">60</output></label>
+          <input id="pbnLineThresh" type="range" min="20" max="95" value="60">
         </div>
 
         <div class="pbn-field">
-          <label for="pbnMin">Min Region Area (px): <output id="pbnMinValue">140</output></label>
-          <input id="pbnMin" type="range" min="10" max="500" value="140">
+          <label for="pbnMin">Min Region Area (px): <output id="pbnMinValue">5</output></label>
+          <input id="pbnMin" type="range" min="1" max="500" value="5">
         </div>
 
         <div class="pbn-field">
           <label for="pbnWidth">Maximum Target Width</label>
           <select id="pbnWidth">
             <option value="600">600 px (Small)</option>
-            <option value="800" selected>800 px (Recommended)</option>
-            <option value="1000">1000 px (HD)</option>
+            <option value="800">800 px (Recommended)</option>
+            <option value="1000" selected>1000 px (HD)</option>
             <option value="1200">1200 px (Ultra HD)</option>
           </select>
         </div>
@@ -131,7 +140,8 @@
       </div>
 
       <div class="pbn-banner-info">
-        <strong>✨ Sobel Internal Line Protection:</strong> Both external borders and internal details (tree bark lines, leaf veins, fur contours, and water ripples) are detected and preserved in crisp black.
+        <strong>✨ Sobel Internal Line Protection:</strong> Both external borders and internal details (tree bark lines,
+        leaf veins, fur contours, and water ripples) are detected and preserved in crisp black.
       </div>
 
       <div class="pbn-actions">
@@ -160,7 +170,8 @@
         <span class="pbn-step">2</span>
         <div>
           <h2>Preview & Line-Art Inspection</h2>
-          <p>Verify region boundaries, compare quantized output with original artwork, and inspect internal line art precision.</p>
+          <p>Verify region boundaries, compare quantized output with original artwork, and inspect internal line art
+            precision.</p>
         </div>
       </div>
 
@@ -252,15 +263,18 @@
         </div>
         <div class="pbn-help-box">
           <h4>⚡ PBNR v1 Structure</h4>
-          <p>Outputs Big-Endian binary format with <code>0x50424E52</code> magic header, 24-byte header structure, region color mapping table, and 16/32-bit pixel matrix.</p>
+          <p>Outputs Big-Endian binary format with <code>0x50424E52</code> magic header, 24-byte header structure,
+            region color mapping table, and 16/32-bit pixel matrix.</p>
         </div>
         <div class="pbn-help-box">
           <h4>✏️ Sobel Internal Line Protection</h4>
-          <p>Detects both outer shapes and internal lines (tree bark, leaf veins, fur contours) and keeps them rendered in crisp black.</p>
+          <p>Detects both outer shapes and internal lines (tree bark, leaf veins, fur contours) and keeps them rendered
+            in crisp black.</p>
         </div>
         <div class="pbn-help-box">
           <h4>🧩 Connected Region Merging</h4>
-          <p>Intelligently merges tiny artifacts (< min region area) with neighboring regions while respecting internal line boundaries.</p>
+          <p>Intelligently merges tiny artifacts (< min region area) with neighboring regions while respecting internal
+              line boundaries.</p>
         </div>
       </div>
     </section>
@@ -270,4 +284,5 @@
   <div id="footer-container"></div>
   <script src="/windows-tools/image/js/paint-by-number-generator.js"></script>
 </body>
+
 </html>
