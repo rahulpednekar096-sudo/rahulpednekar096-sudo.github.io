@@ -57,6 +57,7 @@
     if (file.size > 20 * 1024 * 1024) { status('Image is larger than 20 MB.'); return; }
     state.file = file;
     state.labels = null;
+    state.selectedColor = null;
     $('pbnFileMeta').querySelector('#pbnFileName').textContent = file.name + ' · ' + (file.size / 1048576).toFixed(2) + ' MB';
     $('pbnGenerate').disabled = false;
     $('pbnResults').hidden = true;
@@ -193,16 +194,28 @@
       if (labels[start]) continue;
       const cid = ++count;
       const col = q[start];
+      const startIsLine = lineMask ? lineMask[start] : 0;
       let head = 0, tail = 0;
       queue[tail++] = start;
       labels[start] = cid;
+
       while (head < tail) {
         const p = queue[head++];
         const x = p % w, y = (p / w) | 0;
-        if (x > 0) { const a = p - 1; if (!labels[a] && q[a] === col) { labels[a] = cid; queue[tail++] = a; } }
-        if (x < w - 1) { const a = p + 1; if (!labels[a] && q[a] === col) { labels[a] = cid; queue[tail++] = a; } }
-        if (y > 0) { const a = p - w; if (!labels[a] && q[a] === col) { labels[a] = cid; queue[tail++] = a; } }
-        if (y < h - 1) { const a = p + w; if (!labels[a] && q[a] === col) { labels[a] = cid; queue[tail++] = a; } }
+
+        const checkNeighbor = (a) => {
+          if (labels[a]) return;
+          if (q[a] !== col) return;
+          // If lineMask is active, do not cross between line-art pixel and non-line-art pixel
+          if (lineMask && lineMask[a] !== startIsLine) return;
+          labels[a] = cid;
+          queue[tail++] = a;
+        };
+
+        if (x > 0) checkNeighbor(p - 1);
+        if (x < w - 1) checkNeighbor(p + 1);
+        if (y > 0) checkNeighbor(p - w);
+        if (y < h - 1) checkNeighbor(p + w);
       }
       sizes[cid] = tail;
       colors[cid] = col;
@@ -221,6 +234,9 @@
       for (let p = 0; p < n; p++) {
         const id = labels[p];
         if (sizes[id] >= minArea) continue;
+        // Don't merge line-art detail pixels into surrounding regions during min-area cleanup
+        if (lineMask && lineMask[p]) continue;
+
         const x = p % w, y = (p / w) | 0;
         let best = 0, bestScore = Infinity;
         const near = [];
@@ -275,7 +291,7 @@
     v.setUint32(o, useShort ? 1 : 2); o += 4;
     for (let id = 1; id <= regionCount; id++) {
       v.setUint32(o, id); o += 4;
-      v.setUint32(o, regionColors[id] + 1); o += 4;
+      v.setUint32(o, regionColors[id] + 1); o += 4; // 1-based palette color number
     }
     for (let i = 0; i < labels.length; i++) {
       if (useShort) { v.setUint16(o, labels[i]); o += 2; }
@@ -289,16 +305,32 @@
     if (!state.labels) return;
     const c = $('pbnCanvas');
     const ctx = c.getContext('2d');
-    c.width = state.width;
-    c.height = state.height;
+
+    const renderScale = computeRenderScale();
+
+    const renderW = Math.round(state.width * renderScale);
+    const renderH = Math.round(state.height * renderScale);
+
+    c.width = renderW;
+    c.height = renderH;
+
+    // Render offscreen base image at native state.width x state.height
+    const offscreen = document.createElement('canvas');
+    offscreen.width = state.width;
+    offscreen.height = state.height;
+    const offCtx = offscreen.getContext('2d');
     const n = state.width * state.height;
-    const img = ctx.createImageData(state.width, state.height);
+    const img = offCtx.createImageData(state.width, state.height);
     const d = img.data;
+
+    const selCol = state.selectedColor; // 1-based selected palette color number
 
     for (let p = 0; p < n; p++) {
       const i = p * 4;
       const id = state.labels[p];
-      const col = state.palette[state.regions.colors[id]].rgb;
+      const colorIdx = state.regions.colors[id];
+      const col = state.palette[colorIdx].rgb;
+      const colorNum = colorIdx + 1;
 
       if (view === 'original') {
         d[i] = state.source[i]; d[i + 1] = state.source[i + 1]; d[i + 2] = state.source[i + 2];
@@ -306,17 +338,35 @@
         const isLine = state.lineMask && state.lineMask[p];
         d[i] = d[i + 1] = d[i + 2] = isLine ? 20 : 255;
       } else if (view === 'color') {
-        d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2];
-      } else {
-        d[i] = d[i + 1] = d[i + 2] = 255;
+        if (selCol != null) {
+          if (colorNum === selCol) {
+            d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2];
+          } else {
+            // Dim unselected color regions so selected color stands out
+            d[i] = Math.round(col[0] * 0.35 + 180 * 0.65);
+            d[i + 1] = Math.round(col[1] * 0.35 + 180 * 0.65);
+            d[i + 2] = Math.round(col[2] * 0.35 + 180 * 0.65);
+          }
+        } else {
+          d[i] = col[0]; d[i + 1] = col[1]; d[i + 2] = col[2];
+        }
+      } else { // 'number' view
+        if (selCol != null && colorNum === selCol) {
+          d[i] = 254; d[i + 1] = 243; d[i + 2] = 199; // Light yellow highlight for selected color
+        } else {
+          d[i] = d[i + 1] = d[i + 2] = 255;
+        }
       }
       d[i + 3] = 255;
     }
-    ctx.putImageData(img, 0, 0);
+    offCtx.putImageData(img, 0, 0);
+
+    ctx.imageSmoothingEnabled = false;
+    ctx.drawImage(offscreen, 0, 0, renderW, renderH);
 
     if (view === 'number') {
-      // ---- Boundaries: 1 image-pixel thick, #333333 (exact app match) ----
-      const boundary = new Uint8Array(n);
+      // 1. Draw crisp boundary lines (#333333 - exact Android app match)
+      ctx.fillStyle = '#333333';
       for (let y = 0; y < state.height; y++) {
         for (let x = 0; x < state.width; x++) {
           const p = y * state.width + x;
@@ -325,19 +375,17 @@
             (x === 0 || x === state.width - 1 || y === 0 || y === state.height - 1) ||
             (x + 1 < state.width && state.labels[p + 1] !== id) ||
             (y + 1 < state.height && state.labels[p + state.width] !== id);
-          if (isBorder) boundary[p] = 1;
+          if (isBorder) {
+            const rx = Math.floor(x * renderScale);
+            const ry = Math.floor(y * renderScale);
+            const rw = Math.max(1, Math.ceil(renderScale));
+            const rh = Math.max(1, Math.ceil(renderScale));
+            ctx.fillRect(rx, ry, rw, rh);
+          }
         }
       }
-      const b = ctx.createImageData(state.width, state.height);
-      for (let p = 0; p < n; p++) {
-        if (boundary[p]) {
-          const i = p * 4;
-          b.data[i] = 0x33; b.data[i + 1] = 0x33; b.data[i + 2] = 0x33; b.data[i + 3] = 255;
-        }
-      }
-      ctx.putImageData(b, 0, 0);
 
-      // ---- Compute region bounds + interior-closest-to-centroid (exact app) ----
+      // 2. Compute region bounds + interior-closest-to-centroid (exact Android app)
       const regions = Array.from({ length: state.regionCount + 1 }, () => ({
         id: 0, colorNum: 0,
         minX: 1e9, maxX: -1, minY: 1e9, maxY: -1,
@@ -345,7 +393,6 @@
         bestX: 0, bestY: 0, bestDist: Infinity
       }));
 
-      // First pass: bounds + centroid
       for (let p = 0; p < n; p++) {
         const id = state.labels[p];
         const r = regions[id];
@@ -360,17 +407,15 @@
       }
       for (let id = 1; id <= state.regionCount; id++) {
         regions[id].id = id;
-        regions[id].colorNum = state.regions.colors[id];
+        regions[id].colorNum = state.regions.colors[id] + 1; // 1-based palette color number!
       }
 
-      // Second pass: find interior pixel (all 4 neighbors same region) closest to centroid
       for (let p = 0; p < n; p++) {
         const id = state.labels[p];
         const r = regions[id];
         if (r.count === 0) continue;
         const x = p % state.width;
         const y = (p / state.width) | 0;
-        // Interior check (app: x>0 && x<width-1 && neighbors == rId)
         if (x > 0 && x < state.width - 1 && y > 0 && y < state.height - 1) {
           if (state.labels[p - 1] === id && state.labels[p + 1] === id &&
             state.labels[p - state.width] === id && state.labels[p + state.width] === id) {
@@ -386,7 +431,6 @@
           }
         }
       }
-      // Fallback: centroid if no interior pixel found
       for (let id = 1; id <= state.regionCount; id++) {
         const r = regions[id];
         if (r.bestDist === Infinity && r.count > 0) {
@@ -395,21 +439,13 @@
         }
       }
 
-      // ---- Draw numbers with EXACT app logic ----
-      // App: screenW >= 16dp && screenH >= 16dp && screenTextSize >= 8dp
-      // In image space: regionWidth * zoom >= 16  →  regionWidth >= 16 / zoom
-      // Font: 12dp / zoom (constant 12dp on screen)
-      const zoom = state.zoom;
-      const minRegionScreenPx = 16 / zoom;       // image-space threshold
-      const fontSizeInImage = 12 / zoom;         // image-space font size
+      // 3. Draw numbers with exact Android app visibility logic
+      const minRegionScreenPx = 16 / zoom;
 
-      ctx.font = `bold ${fontSizeInImage.toFixed(2)}px Arial, system-ui, sans-serif`;
       ctx.textAlign = 'center';
       ctx.textBaseline = 'middle';
-
-      // White stroke (app: 2.5dp stroke)
-      ctx.lineWidth = (2.5 / zoom);
-      ctx.strokeStyle = '#FFFFFF';
+      ctx.font = 'bold 12px Arial, system-ui, sans-serif';
+      ctx.lineWidth = 3;
       ctx.lineJoin = 'round';
 
       for (let id = 1; id <= state.regionCount; id++) {
@@ -419,20 +455,24 @@
         const regionW = r.maxX - r.minX + 1;
         const regionH = r.maxY - r.minY + 1;
 
-        // EXACT app visibility check
         if (regionW < minRegionScreenPx || regionH < minRegionScreenPx) continue;
 
-        // Screen text size check (12dp >= 8dp always true, but keep for exactness)
-        const screenTextSize = fontSizeInImage * zoom;
-        if (screenTextSize < 8) continue;
+        const drawX = (r.bestX + 0.5) * renderScale;
+        const drawY = (r.bestY + 0.5) * renderScale;
 
-        const drawX = r.bestX;
-        const drawY = r.bestY;
+        const isSelected = selCol != null && r.colorNum === selCol;
 
-        // Stroke first (white outline), then fill (dark text) — exact app order
-        ctx.strokeText(String(r.colorNum), drawX, drawY);
-        ctx.fillStyle = '#222222';
-        ctx.fillText(String(r.colorNum), drawX, drawY);
+        if (isSelected) {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.strokeText(String(r.colorNum), drawX, drawY);
+          ctx.fillStyle = '#DC2626'; // High-contrast red accent for selected color
+          ctx.fillText(String(r.colorNum), drawX, drawY);
+        } else {
+          ctx.strokeStyle = '#FFFFFF';
+          ctx.strokeText(String(r.colorNum), drawX, drawY);
+          ctx.fillStyle = '#222222';
+          ctx.fillText(String(r.colorNum), drawX, drawY);
+        }
       }
     }
 
@@ -440,6 +480,16 @@
   }
 
   // ---------- ZOOM ----------
+  // ---------- ZOOM ----------
+  function computeRenderScale() {
+    const vp = $('pbnViewport');
+    const vpW = Math.max(100, vp.clientWidth - 32);
+    const vpH = Math.max(100, vp.clientHeight - 32);
+    const fit = Math.min(vpW / state.width, vpH / state.height, 1);
+    const maxDim = Math.min(4000 / state.width, 4000 / state.height);
+    return Math.min(fit * state.zoom, maxDim);
+  }
+
   function applyZoom() {
     const c = $('pbnCanvas');
     const vp = $('pbnViewport');
@@ -449,10 +499,11 @@
     vp.classList.toggle('zoomed', isZoomed);
 
     if (isZoomed) {
-      const baseW = c.width;
-      const baseH = c.height;
-      c.style.width = (baseW * state.zoom) + 'px';
-      c.style.height = (baseH * state.zoom) + 'px';
+      const vpW = Math.max(100, vp.clientWidth - 32);
+      const vpH = Math.max(100, vp.clientHeight - 32);
+      const fit = Math.min(vpW / state.width, vpH / state.height, 1);
+      c.style.width = Math.round(state.width * fit * state.zoom) + 'px';
+      c.style.height = Math.round(state.height * fit * state.zoom) + 'px';
       c.style.maxWidth = 'none';
       c.style.maxHeight = 'none';
     } else {
@@ -465,24 +516,26 @@
     if ($('zoomLevel')) $('zoomLevel').textContent = Math.round(state.zoom * 100) + '%';
   }
 
-  // ---------- ZOOM (app: 1.3x steps) ----------
+  // ---------- RESIZE ----------
+  window.addEventListener('resize', () => {
+    if (state.labels) draw(state.view);
+  });
+
+  // ---------- ZOOM BUTTONS ----------
   if ($('btnZoomIn')) $('btnZoomIn').addEventListener('click', () => {
     state.zoom = clamp(state.zoom * 1.3, 0.5, 12);
-    if (state.view === 'number' && state.labels) draw('number');
-    applyZoom();
+    if (state.labels) draw(state.view);
   });
   if ($('btnZoomOut')) $('btnZoomOut').addEventListener('click', () => {
     state.zoom = clamp(state.zoom / 1.3, 0.5, 12);
-    if (state.view === 'number' && state.labels) draw('number');
-    applyZoom();
+    if (state.labels) draw(state.view);
   });
   if ($('btnZoomReset')) $('btnZoomReset').addEventListener('click', () => {
     state.zoom = 1;
-    if (state.view === 'number' && state.labels) draw('number');
-    applyZoom();
+    if (state.labels) draw(state.view);
   });
 
-  // ---------- PALETTE ----------
+  // ---------- PALETTE SWATCH SELECTION ----------
   function renderPalette() {
     const box = $('pbnPalette');
     box.innerHTML = '';
@@ -497,6 +550,7 @@
       el.addEventListener('click', () => {
         state.selectedColor = state.selectedColor === i + 1 ? null : i + 1;
         renderPalette();
+        draw(state.view); // Re-draw canvas to highlight selected color
       });
       box.append(el);
     });
@@ -632,7 +686,7 @@
       width: state.width,
       height: state.height
     };
-    let existing = { version: 2, artworks: [] };
+    let existing = { version: 1, artworks: [] };
     try {
       const response = await fetch('/paint-by-number/catalog.json', { cache: 'no-store' });
       if (response.ok) {
@@ -643,7 +697,7 @@
     const items = (existing.artworks || []).filter(a => a.id !== id);
     items.push(entry);
     items.sort((a, b) => (a.order || 9999) - (b.order || 9999));
-    return { version: Math.max(2, existing.version || 1), artworks: items };
+    return { version: Math.max(1, existing.version || 1), artworks: items };
   }
 
   // ---------- DOWNLOAD HELPERS ----------
